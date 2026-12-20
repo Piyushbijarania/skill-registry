@@ -22,6 +22,7 @@ export class SkillService {
         { name: { contains: search } },
         { description: { contains: search } },
         { slug: { contains: search } },
+        { publisher: { displayName: { contains: search } } },
       ];
     }
 

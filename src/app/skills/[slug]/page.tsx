@@ -611,13 +611,18 @@ export default function SkillDetailPage() {
             </span>
             <div className="space-y-2">
               <a
-                href="https://github.com/Piyushbijarania/skill-registry"
+                href={skill.sourceUrl || 'https://github.com/Piyushbijarania/skill-registry'}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between text-[#d9661f] hover:text-[#c25615] hover:underline"
+                className="flex items-center justify-between gap-2 text-[#d9661f] hover:text-[#c25615] hover:underline"
               >
-                <span>github.com/{skill.slug}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span className="truncate">
+                  {(skill.sourceUrl || `https://github.com/Piyushbijarania/skill-registry`).replace(
+                    /^https?:\/\/(www\.)?/,
+                    ''
+                  )}
+                </span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
               <div className="flex items-center justify-between text-zinc-500 text-[11px] pt-2 border-t border-zinc-100">
                 <span>Source Type</span>
@@ -686,24 +691,32 @@ export default function SkillDetailPage() {
           </div>
 
           {/* 4. Publisher Card */}
-          <div className="p-5 rounded-2xl bg-white border border-zinc-200 space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
-              Publisher
-            </span>
+          <Link
+            href={`/catalog?q=${encodeURIComponent(skill.publisher?.displayName || '')}`}
+            className="block p-5 rounded-2xl bg-white border border-zinc-200 hover:border-[#d9661f]/60 transition-colors space-y-3 group"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                Publisher
+              </span>
+              <span className="text-[11px] font-mono text-[#d9661f] group-hover:underline">
+                View all →
+              </span>
+            </div>
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#d9661f]/10 border border-[#d9661f]/25 text-[#d9661f] flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-xl bg-[#d9661f]/10 border border-[#d9661f]/25 text-[#d9661f] flex items-center justify-center font-bold shrink-0">
                 <User className="w-4 h-4" />
               </div>
-              <div>
-                <p className="text-xs font-semibold text-[#111216]">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-[#111216] group-hover:text-[#d9661f] transition-colors truncate">
                   {skill.publisher?.displayName || 'Registered Publisher'}
                 </p>
-                <p className="text-[11px] text-zinc-500 font-mono">
+                <p className="text-xs text-zinc-500 font-mono truncate">
                   {skill.publisher?.email || 'publisher@registry.local'}
                 </p>
               </div>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
     </div>
