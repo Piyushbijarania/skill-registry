@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { Lock, Mail, User, ArrowRight, AlertCircle, ShieldCheck, Layers } from 'lucide-react';
+import { AuthSplitLayout } from '@/components/AuthSplitLayout';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -33,17 +34,24 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="w-full rounded-2xl bg-white border border-zinc-200 shadow-sm p-7 sm:p-8 space-y-6">
+    <AuthSplitLayout
+      haikuLines={[
+        'One prompt builds a game',
+        'Verified skills keep it safe',
+        'Ship in sixty seconds',
+      ]}
+    >
+      <div className="w-full rounded-2xl bg-[#faf8f3] border border-[#dedad0] shadow-sm p-7 sm:p-8 space-y-6">
       {/* Header */}
       <div className="space-y-1.5">
         <p className="text-xs font-mono uppercase tracking-wider text-[#d9661f]">
           Registry Access
         </p>
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-[#111216]">
-          Join the registry.
+        <h1 className="font-serif text-4xl font-normal tracking-tight text-[#111216]">
+          Create your account
         </h1>
-        <p className="text-sm text-zinc-600 leading-relaxed">
-          Create an account to discover, audit, compose, and publish agent skills.
+        <p className="text-base text-zinc-600 leading-relaxed">
+          Discover, audit, compose, and publish agent skills.
         </p>
       </div>
 
@@ -181,6 +189,7 @@ export default function RegisterPage() {
           Sign in
         </Link>
       </p>
-    </div>
+      </div>
+    </AuthSplitLayout>
   );
 }

@@ -51,11 +51,11 @@ export function SkillCard({ skill }: { skill: SkillItem }) {
   return (
     <Link
       href={`/skills/${skill.slug}`}
-      className="group flex flex-col justify-between p-5 rounded-2xl bg-white border border-zinc-200 hover:border-[#d9661f]/60 hover:-translate-y-0.5 hover:shadow-md transition-all duration-150"
+      className="group flex flex-col justify-between p-5 rounded-2xl bg-[#faf8f3] border border-[#dedad0] hover:border-[#d9661f]/60 hover:-translate-y-0.5 hover:shadow-md transition-all duration-150"
     >
       <div className="space-y-2.5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-base font-semibold text-[#111216] group-hover:text-[#d9661f] transition-colors tracking-tight truncate">
+          <h3 className="text-[17px] font-semibold text-[#111216] group-hover:text-[#d9661f] transition-colors tracking-tight truncate">
             {skill.name}
           </h3>
 
@@ -74,12 +74,12 @@ export function SkillCard({ skill }: { skill: SkillItem }) {
           )}
         </div>
 
-        <p className="text-sm text-zinc-600 line-clamp-2 leading-relaxed">
+        <p className="text-[15px] text-zinc-600 line-clamp-2 leading-relaxed">
           {skill.description}
         </p>
       </div>
 
-      <div className="pt-4 mt-4 border-t border-zinc-100 flex items-center justify-between gap-2 text-[13px] font-mono text-zinc-500 tabular-nums">
+      <div className="pt-4 mt-4 border-t border-[#e8e5dc] flex items-center justify-between gap-2 text-[13px] font-mono text-zinc-500 tabular-nums">
         <div className="flex items-center gap-1.5 truncate">
           <span className="text-[#d9661f] font-medium truncate">{skill.slug}</span>
           <span>·</span>

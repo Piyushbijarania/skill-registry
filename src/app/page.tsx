@@ -180,7 +180,7 @@ export default function LandingPage() {
             skill-registry
           </Link>
 
-          <nav className="flex items-center gap-5 text-xs sm:text-[13px] font-medium text-zinc-600">
+          <nav className="flex items-center gap-6 text-sm font-medium text-zinc-600">
             <Link href="/catalog" className="hover:text-[#111216] transition-colors">
               Catalog
             </Link>
@@ -229,64 +229,65 @@ export default function LandingPage() {
         />
 
         <div className="relative z-10 max-w-3xl mx-auto px-5 text-center space-y-7 animate-enter">
-          <h1 className="font-serif text-5xl sm:text-7xl font-normal tracking-tight text-[#111216] leading-[1.02]">
-            108+ audited skills.
+          <h1 className="font-serif text-5xl sm:text-7xl font-normal tracking-tight text-[#111216] leading-[1.04]">
+            <span className="font-sans font-semibold tracking-tighter lining-nums tabular-nums">108+</span>{' '}
+            audited skills.
             <br />
             Ready for your agent.
           </h1>
 
-          <p className="text-sm sm:text-base text-zinc-600 max-w-xl mx-auto leading-relaxed">
-            Skills your stack already trusts. Pick verified capabilities, security-scan every line,
-            and load them into Claude Code or Cursor via MCP.
+          <p className="text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed">
+            Skills your stack already trusts—and anyone can use. Pick verified capabilities,
+            security-scan every line, and load them into Claude, ChatGPT, or Cursor in one click.
           </p>
 
           <form
             onSubmit={handleSearch}
-            className="max-w-lg mx-auto flex items-center p-1.5 rounded-2xl bg-white border-2 border-[#d9661f]/80 shadow-sm focus-within:border-[#d9661f] transition-colors"
+            className="max-w-xl mx-auto flex items-center p-1.5 rounded-2xl bg-white border-2 border-[#d9661f]/80 shadow-sm focus-within:border-[#d9661f] transition-colors"
           >
             <Search className="w-4 h-4 text-zinc-400 ml-3 shrink-0" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search skills (e.g. solidity, godot, ffmpeg, react)..."
-              className="flex-1 px-3 py-2 text-sm text-[#111216] placeholder:text-zinc-400 bg-transparent focus:outline-none"
+              placeholder="Search skills (e.g. build a game, edit reels, solidity, react)..."
+              className="flex-1 px-3 py-2.5 text-base text-[#111216] placeholder:text-zinc-400 bg-transparent focus:outline-none"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-[#d9661f] hover:bg-[#c25615] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold transition-all shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#d9661f] hover:bg-[#c25615] active:scale-[0.98] text-white text-sm font-semibold transition-all shrink-0"
             >
               Explore skills
             </button>
           </form>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 max-w-2xl mx-auto text-left text-xs text-zinc-600">
-            <div className="flex items-start gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#d9661f] shrink-0 mt-0.5" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4 max-w-2xl mx-auto text-left text-sm text-zinc-600">
+            <div className="flex items-start gap-2.5">
+              <ShieldCheck className="w-5 h-5 text-[#d9661f] shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold text-[#111216] block">SkillSpector audited</span>
-                <span>Static AST scan on every SKILL.md</span>
+                <span className="font-semibold text-[#111216] block">Safe to run</span>
+                <span>Scanned for dangerous commands</span>
               </div>
             </div>
-            <div className="flex items-start gap-2">
-              <Plug className="w-4 h-4 text-[#d9661f] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5">
+              <Plug className="w-5 h-5 text-[#d9661f] shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold text-[#111216] block">MCP Native server</span>
-                <span>Stdio &amp; Streamable HTTP (/mcp)</span>
+                <span className="font-semibold text-[#111216] block">1-Click AI &amp; MCP</span>
+                <span>Works in ChatGPT, Claude &amp; Cursor</span>
               </div>
             </div>
-            <div className="flex items-start gap-2">
-              <Terminal className="w-4 h-4 text-[#d9661f] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5">
+              <Terminal className="w-5 h-5 text-[#d9661f] shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold text-[#111216] block">SHA-256 provenance</span>
-                <span>Immutable SemVer releases</span>
+                <span className="font-semibold text-[#111216] block">No-code friendly</span>
+                <span>Copy plain-English skill prompts</span>
               </div>
             </div>
           </div>
         </div>
 
         <div className="max-w-6xl mx-auto px-5 pt-16">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-500 border-t border-zinc-200 pt-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-zinc-500 border-t border-zinc-200 pt-6">
             <span className="text-zinc-400">Indexed from</span>
             {CREATOR_STRIP.map((name) => (
               <Link
@@ -313,7 +314,7 @@ export default function LandingPage() {
                 <br />
                 pass security gates
               </h2>
-              <p className="text-sm text-zinc-400 leading-relaxed">
+              <p className="text-base text-zinc-400 leading-relaxed">
                 Scroll through how a skill moves from discovery to static verification to live
                 agent execution.
               </p>
@@ -342,11 +343,11 @@ export default function LandingPage() {
                       {step.num} {step.tag}
                     </span>
                     <h3 className="text-lg font-semibold">{step.title}</h3>
-                    <p className="mt-2 text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                    <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
                       {step.desc}
                     </p>
                     <div
-                      className={`mt-3 p-3 rounded-lg bg-[#191b22] border border-[#2a2c35] text-xs text-zinc-300 flex items-start gap-2 transition-all duration-300 ${
+                      className={`mt-3 p-3 rounded-lg bg-[#191b22] border border-[#2a2c35] text-sm text-zinc-300 flex items-start gap-2 transition-all duration-300 ${
                         isCurrent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none h-0 p-0 overflow-hidden border-0 mt-0'
                       }`}
                     >
@@ -531,10 +532,10 @@ export default function LandingPage() {
               </div>
 
               <div className="lg:col-span-6 space-y-4">
-                <div className="font-serif text-6xl sm:text-7xl text-[#f4f4f5] tabular-nums">
+                <div className="font-sans font-semibold text-6xl sm:text-7xl text-[#f4f4f5] lining-nums tabular-nums">
                   108+
                 </div>
-                <p className="text-sm text-zinc-400 leading-relaxed">
+                <p className="text-base text-zinc-400 leading-relaxed">
                   Verified skills across 6 ecosystems. Browse by domain or query them live from your
                   editor via MCP.
                 </p>
@@ -543,7 +544,7 @@ export default function LandingPage() {
                     <Link
                       key={c.cat}
                       href={`/catalog?cat=${c.cat}`}
-                      className="px-3 py-1.5 rounded-full bg-[#181a20] hover:bg-[#22252e] border border-[#2a2c36] text-xs text-zinc-300 hover:text-amber-400 transition-colors"
+                      className="px-3.5 py-1.5 rounded-full bg-[#181a20] hover:bg-[#22252e] border border-[#2a2c36] text-sm text-zinc-300 hover:text-amber-400 transition-colors"
                     >
                       {c.label}
                     </Link>
@@ -623,21 +624,21 @@ export default function LandingPage() {
             <h2 className="font-serif text-4xl sm:text-6xl font-normal tracking-tight leading-[1.06]">
               Agent tooling now has a verified skill registry
             </h2>
-            <p className="text-sm sm:text-base text-amber-100/90 leading-relaxed">
+            <p className="text-base sm:text-lg text-amber-100/90 leading-relaxed">
               Start with our 108+ audited catalog, compose custom SKILL.md bundles, or connect
               Claude Code &amp; Cursor via MCP in seconds.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
                 href="/catalog"
-                className="px-5 py-2.5 rounded-xl bg-white text-[#111216] hover:bg-zinc-100 active:scale-[0.98] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-all"
+                className="px-5 py-3 rounded-xl bg-white text-[#111216] hover:bg-zinc-100 active:scale-[0.98] text-sm font-semibold inline-flex items-center gap-1.5 transition-all"
               >
                 <span>Browse 108+ Skills</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/discover"
-                className="px-5 py-2.5 rounded-xl bg-[#111216] text-white hover:bg-zinc-900 active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all"
+                className="px-5 py-3 rounded-xl bg-[#111216] text-white hover:bg-zinc-900 active:scale-[0.98] text-sm font-semibold transition-all"
               >
                 Try AI Discovery
               </Link>
@@ -650,7 +651,7 @@ export default function LandingPage() {
 
       {/* Clean Light Footer */}
       <footer className="bg-[#fafafa] text-zinc-600 py-14 px-5 border-t border-zinc-200">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
           <div className="col-span-2 sm:col-span-1 space-y-2">
             <div className="font-serif text-lg font-semibold text-[#111216]">skill-registry</div>
             <p className="text-zinc-500 leading-relaxed">

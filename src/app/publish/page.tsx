@@ -88,7 +88,7 @@ const SEVERITY_STYLES: Record<SecurityFinding['severity'], string> = {
   CRITICAL: 'bg-rose-50 text-rose-700 border-rose-200',
   HIGH: 'bg-orange-50 text-orange-700 border-orange-200',
   MEDIUM: 'bg-amber-50 text-amber-700 border-amber-200',
-  LOW: 'bg-zinc-100 text-zinc-700 border-zinc-200',
+  LOW: 'bg-zinc-100 text-zinc-700 border-[#dedad0]',
 };
 
 export default function PublishPage() {
@@ -235,7 +235,7 @@ export default function PublishPage() {
   return (
     <div className="max-w-5xl mx-auto pb-20 space-y-8 animate-enter">
       {/* Editorial Header */}
-      <div className="space-y-3 border-b border-zinc-200 pb-6">
+      <div className="space-y-3 border-b border-[#dedad0] pb-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d9661f]/10 border border-[#d9661f]/25 text-[#d9661f] text-xs font-mono font-medium">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>SkillSpector Static Analysis &amp; Registry</span>
@@ -250,14 +250,14 @@ export default function PublishPage() {
       </div>
 
       {/* Tab Switcher */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white border border-zinc-200 w-fit">
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#faf8f3] border border-[#dedad0] w-fit">
         <button
           type="button"
           onClick={() => setActiveTab('scanner')}
           className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2 ${
             activeTab === 'scanner'
               ? 'bg-[#d9661f] text-white'
-              : 'text-zinc-600 hover:text-[#111216] hover:bg-[#fafafa]'
+              : 'text-zinc-600 hover:text-[#111216] hover:bg-[#f2efe8]'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -270,7 +270,7 @@ export default function PublishPage() {
           className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2 ${
             activeTab === 'publish'
               ? 'bg-[#d9661f] text-white'
-              : 'text-zinc-600 hover:text-[#111216] hover:bg-[#fafafa]'
+              : 'text-zinc-600 hover:text-[#111216] hover:bg-[#f2efe8]'
           }`}
         >
           <UploadCloud className="w-4 h-4" />
@@ -281,7 +281,7 @@ export default function PublishPage() {
       {/* TAB 1: LIVE SECURITY SCANNER */}
       {activeTab === 'scanner' && (
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-5">
+          <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-semibold text-[#111216]">
@@ -322,7 +322,7 @@ export default function PublishPage() {
               value={scanContent}
               onChange={(e) => setScanContent(e.target.value)}
               placeholder="Paste your SKILL.md markdown instructions here..."
-              className="w-full p-4 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 transition-colors leading-relaxed"
+              className="w-full p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 transition-colors leading-relaxed"
             />
 
             {scanError && (
@@ -340,7 +340,7 @@ export default function PublishPage() {
                 <button
                   type="button"
                   onClick={handleUseInPublish}
-                  className="px-4 py-2.5 rounded-xl bg-[#fafafa] hover:bg-zinc-100 border border-zinc-200 text-[#111216] text-sm font-medium transition-colors"
+                  className="px-4 py-2.5 rounded-xl bg-[#f2efe8] hover:bg-zinc-100 border border-[#dedad0] text-[#111216] text-sm font-medium transition-colors"
                 >
                   Use in Publish Form
                 </button>
@@ -359,7 +359,7 @@ export default function PublishPage() {
 
           {/* Scan Results */}
           {scanResult && (
-            <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-6">
+            <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 pb-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5">
@@ -379,7 +379,7 @@ export default function PublishPage() {
                   <p className="text-sm text-zinc-600">{scanResult.limitations}</p>
                 </div>
 
-                <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono shrink-0 tabular-nums">
+                <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono shrink-0 tabular-nums">
                   <span className="text-sm text-zinc-500">Score:</span>
                   <span
                     className={`text-xl font-bold ${
@@ -413,7 +413,7 @@ export default function PublishPage() {
                   {scanResult.findings.map((finding) => (
                     <div
                       key={finding.id}
-                      className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 space-y-2.5"
+                      className="p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
@@ -439,7 +439,7 @@ export default function PublishPage() {
                         </div>
                       )}
 
-                      <div className="p-3 rounded-lg bg-white border border-zinc-200 text-sm text-zinc-700">
+                      <div className="p-3 rounded-lg bg-[#faf8f3] border border-[#dedad0] text-sm text-zinc-700">
                         <span className="text-[#d9661f] font-semibold block text-xs font-mono uppercase mb-0.5">
                           Remediation
                         </span>
@@ -480,7 +480,7 @@ export default function PublishPage() {
                 </Link>
                 <Link
                   href="/auth/register"
-                  className="px-4 py-2 rounded-xl bg-white hover:bg-zinc-50 border border-amber-300 text-amber-900 text-sm font-medium transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#faf8f3] hover:bg-zinc-50 border border-amber-300 text-amber-900 text-sm font-medium transition-colors"
                 >
                   Create Account
                 </Link>
@@ -517,7 +517,7 @@ export default function PublishPage() {
                   href={`/api/v1/skills/${publishedResult.slug}/raw`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-zinc-50 border border-emerald-300 text-emerald-900 text-sm font-mono transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#faf8f3] hover:bg-zinc-50 border border-emerald-300 text-emerald-900 text-sm font-mono transition-colors"
                 >
                   <Terminal className="w-4 h-4" />
                   <span>/api/v1/skills/{publishedResult.slug}/raw</span>
@@ -528,7 +528,7 @@ export default function PublishPage() {
 
           <form
             onSubmit={handlePublishSubmit}
-            className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-5"
+            className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="space-y-1.5">
@@ -542,7 +542,7 @@ export default function PublishPage() {
                   value={name}
                   onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="e.g. TypeScript Strict Reviewer"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
                 />
               </div>
 
@@ -557,7 +557,7 @@ export default function PublishPage() {
                   value={slug}
                   onChange={(e) => handleSlugChange(e.target.value)}
                   placeholder="typescript-strict-reviewer"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
                 />
               </div>
             </div>
@@ -573,7 +573,7 @@ export default function PublishPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Concise summary of what this skill enables an AI agent to do..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
               />
             </div>
 
@@ -589,7 +589,7 @@ export default function PublishPage() {
                   value={version}
                   onChange={(e) => setVersion(e.target.value)}
                   placeholder="1.0.0"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-sm text-[#111216] focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-sm text-[#111216] focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
                 />
               </div>
 
@@ -601,7 +601,7 @@ export default function PublishPage() {
                   id="skill-license"
                   value={license}
                   onChange={(e) => setLicense(e.target.value as 'MIT' | 'Apache-2.0' | 'BSD-3-Clause')}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-sm text-[#111216] focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-sm text-[#111216] focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
                 >
                   <option value="MIT">MIT</option>
                   <option value="Apache-2.0">Apache-2.0</option>
@@ -619,7 +619,7 @@ export default function PublishPage() {
                   value={sourceUrl}
                   onChange={(e) => setSourceUrl(e.target.value)}
                   placeholder="https://github.com/org/repo"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25"
                 />
               </div>
             </div>
@@ -645,7 +645,7 @@ export default function PublishPage() {
                 value={readmeContent}
                 onChange={(e) => setReadmeContent(e.target.value)}
                 placeholder="---&#10;name: my-skill&#10;description: ...&#10;---&#10;&#10;# Instructions&#10;..."
-                className="w-full p-4 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 leading-relaxed"
+                className="w-full p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 leading-relaxed"
               />
             </div>
 

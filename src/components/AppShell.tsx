@@ -57,64 +57,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   };
 
-  if (isLandingPage) {
+  if (isLandingPage || isAuthPage) {
     return <>{children}</>;
-  }
-
-  if (isAuthPage) {
-    return (
-      <div className="min-h-screen bg-[#fafafa] text-[#111216] flex flex-col justify-between relative overflow-hidden selection:bg-[#d9661f]/20 selection:text-[#111216]">
-        {/* Subtle copper pixel-dithered wings matching landing page */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block fixed inset-y-0 left-0 w-64 opacity-25 pointer-events-none"
-          style={{
-            backgroundImage:
-              'radial-gradient(#d9661f 1.5px, transparent 1.5px), radial-gradient(#f59e0b 1px, transparent 1px)',
-            backgroundSize: '18px 18px, 11px 11px',
-            backgroundPosition: '0 0, 5px 5px',
-            maskImage: 'linear-gradient(to right, black, transparent)',
-            WebkitMaskImage: 'linear-gradient(to right, black, transparent)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="hidden lg:block fixed inset-y-0 right-0 w-64 opacity-25 pointer-events-none"
-          style={{
-            backgroundImage:
-              'radial-gradient(#d9661f 1.5px, transparent 1.5px), radial-gradient(#f59e0b 1px, transparent 1px)',
-            backgroundSize: '18px 18px, 11px 11px',
-            backgroundPosition: '0 0, 5px 5px',
-            maskImage: 'linear-gradient(to left, black, transparent)',
-            WebkitMaskImage: 'linear-gradient(to left, black, transparent)',
-          }}
-        />
-
-        {/* Minimal Editorial Top Bar */}
-        <header className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <Logo className="w-5 h-5" />
-            <span className="font-serif text-xl font-semibold tracking-tight text-[#111216] group-hover:text-[#d9661f] transition-colors">
-              skill-registry
-            </span>
-          </Link>
-          <Link
-            href="/catalog"
-            className="text-sm font-medium text-zinc-600 hover:text-[#111216] transition-colors"
-          >
-            Browse Catalog
-          </Link>
-        </header>
-
-        <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
-          <div className="w-full max-w-[460px] animate-enter">{children}</div>
-        </main>
-
-        <footer className="relative z-10 py-5 text-center text-xs font-mono text-zinc-400">
-          Verified SKILL.md packages · SHA-256 &amp; SkillSpector audited
-        </footer>
-      </div>
-    );
   }
 
   const navItems = [
@@ -126,7 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="h-screen overflow-hidden bg-[#f2f2f3] text-[#111216] flex p-0 sm:p-2.5 gap-0 sm:gap-2.5">
+    <div className="h-screen overflow-hidden bg-[#e7e4dc] text-[#111216] flex p-0 sm:p-2.5 gap-0 sm:gap-2.5">
       {/* Fixed Left Sidebar Rail (never auto-collapses on scroll) */}
       <aside
         className={`hidden md:flex flex-col justify-between shrink-0 h-full py-5 px-3 transition-all duration-200 ${
@@ -170,8 +114,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     collapsed ? 'justify-center' : ''
                   } ${
                     active
-                      ? 'bg-white text-[#111216] border border-zinc-200 shadow-xs'
-                      : 'text-zinc-600 hover:text-[#111216] hover:bg-zinc-200/60 border border-transparent'
+                      ? 'bg-[#faf8f3] text-[#111216] border border-[#dad6cb] shadow-xs'
+                      : 'text-zinc-600 hover:text-[#111216] hover:bg-[#dedad0]/60 border border-transparent'
                   }`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#d9661f]' : 'text-zinc-500'}`} />
@@ -237,8 +181,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Main Rounded Scrollable Light Workspace Canvas */}
-      <div className="flex-1 min-w-0 h-full overflow-y-auto sm:rounded-2xl bg-[#fafafa] border border-zinc-200 relative flex flex-col">
+      {/* Main Rounded Scrollable Warm-Stone Workspace Canvas (eye-friendly, non-glare) */}
+      <div className="flex-1 min-w-0 h-full overflow-y-auto sm:rounded-2xl bg-[#f3f0e8] border border-[#dad6cb] relative flex flex-col">
         {/* Mobile Top Bar + Desktop Floating Search Pill */}
         <div className="relative z-20 flex items-center justify-between md:justify-end px-5 sm:px-8 pt-4">
           <div className="flex md:hidden items-center gap-3">

@@ -105,7 +105,7 @@ function CatalogContent() {
   return (
     <div className="space-y-6 pb-20 animate-enter">
       {/* Package Registry Search & Header */}
-      <div className="p-6 sm:p-7 rounded-2xl bg-white border border-zinc-200 space-y-5">
+      <div className="p-6 sm:p-7 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-[#d9661f]">
@@ -118,7 +118,7 @@ function CatalogContent() {
           </div>
 
           {/* Quick Count */}
-          <div className="text-xs font-mono text-zinc-600 bg-[#fafafa] px-3 py-1.5 rounded-full border border-zinc-200 self-start sm:self-center tabular-nums">
+          <div className="text-xs font-mono text-zinc-600 bg-[#f2efe8] px-3 py-1.5 rounded-full border border-[#dedad0] self-start sm:self-center tabular-nums">
             <span className="text-[#d9661f] font-semibold">{totalCount}</span> packages indexed
           </div>
         </div>
@@ -134,7 +134,7 @@ function CatalogContent() {
               setPage(1);
             }}
             placeholder="Search packages by keyword, capability (e.g. solidity, godot, ffmpeg, react)..."
-            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 font-mono transition-colors"
+            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 font-mono transition-colors"
           />
           {searchTerm && (
             <button
@@ -163,7 +163,7 @@ function CatalogContent() {
               className={`px-3 py-1 rounded-full border transition-colors ${
                 activeCat === cat.id
                   ? 'bg-[#d9661f] text-white font-semibold border-[#d9661f]'
-                  : 'bg-[#fafafa] text-zinc-600 border-zinc-200 hover:text-[#111216] hover:border-zinc-300'
+                  : 'bg-[#f2efe8] text-zinc-600 border-[#dedad0] hover:text-[#111216] hover:border-zinc-300'
               }`}
             >
               {cat.label}
@@ -183,7 +183,7 @@ function CatalogContent() {
               className={`px-3 py-1 rounded-lg border transition-colors ${
                 filterMode === 'all'
                   ? 'bg-[#111216] text-white font-semibold border-[#111216]'
-                  : 'bg-[#fafafa] text-zinc-600 border-zinc-200 hover:text-[#111216]'
+                  : 'bg-[#f2efe8] text-zinc-600 border-[#dedad0] hover:text-[#111216]'
               }`}
             >
               All Packages
@@ -193,7 +193,7 @@ function CatalogContent() {
               className={`px-3 py-1 rounded-lg border transition-colors flex items-center gap-1 ${
                 filterMode === 'clean_only'
                   ? 'bg-[#111216] text-white font-semibold border-[#111216]'
-                  : 'bg-[#fafafa] text-zinc-600 border-zinc-200 hover:text-[#111216]'
+                  : 'bg-[#f2efe8] text-zinc-600 border-[#dedad0] hover:text-[#111216]'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ function CatalogContent() {
 
           <button
             onClick={() => fetchSkills(debouncedSearch, page)}
-            className="px-3 py-1 rounded-lg bg-[#fafafa] hover:bg-zinc-100 border border-zinc-200 text-zinc-600 hover:text-[#111216] flex items-center gap-1.5 transition-colors"
+            className="px-3 py-1 rounded-lg bg-[#f2efe8] hover:bg-zinc-100 border border-[#dedad0] text-zinc-600 hover:text-[#111216] flex items-center gap-1.5 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-[#d9661f]' : ''}`} />
             <span>Reload</span>
@@ -230,7 +230,7 @@ function CatalogContent() {
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <div
               key={n}
-              className="h-44 rounded-2xl bg-white border border-zinc-200 animate-pulse p-5 space-y-3"
+              className="h-44 rounded-2xl bg-[#faf8f3] border border-[#dedad0] animate-pulse p-5 space-y-3"
             >
               <div className="h-4 bg-zinc-100 rounded w-1/3" />
               <div className="h-6 bg-zinc-100 rounded w-2/3" />
@@ -239,7 +239,7 @@ function CatalogContent() {
           ))}
         </div>
       ) : displayedSkills.length === 0 ? (
-        <div className="text-center py-16 space-y-3 rounded-2xl border border-dashed border-zinc-300 bg-white">
+        <div className="text-center py-16 space-y-3 rounded-2xl border border-dashed border-zinc-300 bg-[#faf8f3]">
           <Package className="w-8 h-8 text-zinc-400 mx-auto" />
           <p className="text-sm font-medium text-[#111216]">
             No packages found matching &quot;{searchTerm}&quot;
@@ -270,11 +270,11 @@ function CatalogContent() {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-3 pt-6 border-t border-zinc-200">
+        <div className="flex items-center justify-center gap-3 pt-6 border-t border-[#dedad0]">
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1 || isLoading}
-            className="p-2 rounded-lg bg-white border border-zinc-200 text-zinc-600 hover:text-[#111216] disabled:opacity-30 transition-colors"
+            className="p-2 rounded-lg bg-[#faf8f3] border border-[#dedad0] text-zinc-600 hover:text-[#111216] disabled:opacity-30 transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -284,7 +284,7 @@ function CatalogContent() {
           <button
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={page === totalPages || isLoading}
-            className="p-2 rounded-lg bg-white border border-zinc-200 text-zinc-600 hover:text-[#111216] disabled:opacity-30 transition-colors"
+            className="p-2 rounded-lg bg-[#faf8f3] border border-[#dedad0] text-zinc-600 hover:text-[#111216] disabled:opacity-30 transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

@@ -25,6 +25,7 @@ import {
   Lock,
   Code2,
   Download,
+  Sparkles,
 } from 'lucide-react';
 
 export default function SkillDetailPage() {
@@ -38,6 +39,7 @@ export default function SkillDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [copiedInstall, setCopiedInstall] = useState(false);
   const [copiedMcp, setCopiedMcp] = useState(false);
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedHash, setCopiedHash] = useState(false);
   const [origin, setOrigin] = useState('http://localhost:3000');
 
@@ -110,6 +112,13 @@ export default function SkillDetailPage() {
     setTimeout(() => setCopiedMcp(false), 2000);
   };
 
+  const copyPrompt = () => {
+    const promptText = `Use this verified skill ("${skill?.name || slug}") for my task:\n\n${selectedVersion?.readmeContent || skill?.description || ''}`;
+    navigator.clipboard.writeText(promptText);
+    setCopiedPrompt(true);
+    setTimeout(() => setCopiedPrompt(false), 2000);
+  };
+
   const copySha256 = () => {
     if (selectedVersion?.contentHash) {
       navigator.clipboard.writeText(selectedVersion.contentHash);
@@ -162,7 +171,7 @@ export default function SkillDetailPage() {
       <div className="py-20 space-y-6 max-w-6xl mx-auto animate-pulse">
         <div className="h-6 bg-zinc-200 rounded w-1/4" />
         <div className="h-10 bg-zinc-200 rounded w-2/3" />
-        <div className="h-64 bg-white border border-zinc-200 rounded-2xl" />
+        <div className="h-64 bg-[#faf8f3] border border-[#dedad0] rounded-2xl" />
       </div>
     );
   }
@@ -204,14 +213,14 @@ export default function SkillDetailPage() {
       </div>
 
       {/* Package Top Banner */}
-      <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+      <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs tabular-nums">
               <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#111216]">
                 {skill.name}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#fafafa] text-[#111216] text-[11px] font-medium border border-zinc-200">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#f2efe8] text-[#111216] text-[11px] font-medium border border-[#dedad0]">
                 v{selectedVersion?.version || '1.0.0'}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#d9661f]/10 text-[#d9661f] text-[11px] font-medium border border-[#d9661f]/25">
@@ -229,7 +238,7 @@ export default function SkillDetailPage() {
           </div>
 
           {/* Quick Vote Score */}
-          <div className="flex items-center gap-1.5 self-start p-1 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs font-mono shrink-0 tabular-nums">
+          <div className="flex items-center gap-1.5 self-start p-1 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs font-mono shrink-0 tabular-nums">
             <button
               onClick={() => handleVote(1)}
               className={`p-1.5 rounded-lg transition-colors ${
@@ -263,7 +272,7 @@ export default function SkillDetailPage() {
             className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
               activeTab === 'readme'
                 ? 'bg-[#d9661f] text-white font-semibold'
-                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#fafafa]'
+                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#f2efe8]'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -275,7 +284,7 @@ export default function SkillDetailPage() {
             className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 tabular-nums ${
               activeTab === 'security'
                 ? 'bg-[#d9661f] text-white font-semibold'
-                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#fafafa]'
+                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#f2efe8]'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -284,8 +293,8 @@ export default function SkillDetailPage() {
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] ${
                   activeTab === 'security'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-[#fafafa] border border-zinc-200 text-[#111216]'
+                    ? 'bg-[#faf8f3]/20 text-white'
+                    : 'bg-[#f2efe8] border border-[#dedad0] text-[#111216]'
                 }`}
               >
                 {secScore}
@@ -298,7 +307,7 @@ export default function SkillDetailPage() {
             className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 tabular-nums ${
               activeTab === 'versions'
                 ? 'bg-[#d9661f] text-white font-semibold'
-                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#fafafa]'
+                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#f2efe8]'
             }`}
           >
             <GitBranch className="w-3.5 h-3.5" />
@@ -310,7 +319,7 @@ export default function SkillDetailPage() {
             className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 tabular-nums ${
               activeTab === 'reviews'
                 ? 'bg-[#d9661f] text-white font-semibold'
-                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#fafafa]'
+                : 'text-zinc-600 hover:text-[#111216] hover:bg-[#f2efe8]'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -325,7 +334,7 @@ export default function SkillDetailPage() {
         <div className="lg:col-span-8 space-y-6">
           {/* Tab 1: Readme (SKILL.md) */}
           {activeTab === 'readme' && (
-            <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+            <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4">
               <div className="flex items-center justify-between text-xs font-mono text-zinc-500 border-b border-zinc-100 pb-3">
                 <span className="flex items-center gap-1.5 text-[#d9661f] font-semibold">
                   <FileText className="w-3.5 h-3.5" />
@@ -333,7 +342,7 @@ export default function SkillDetailPage() {
                 </span>
                 <span className="text-[11px] text-zinc-500">Standard Antigravity Format</span>
               </div>
-              <div className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-sm text-[#111216] whitespace-pre-wrap leading-relaxed overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-sm text-[#111216] whitespace-pre-wrap leading-relaxed overflow-x-auto">
                 {selectedVersion?.readmeContent || 'No instructions provided for this version.'}
               </div>
             </div>
@@ -341,7 +350,7 @@ export default function SkillDetailPage() {
 
           {/* Tab 2: Security Audit Report */}
           {activeTab === 'security' && (
-            <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-6">
+            <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 pb-4">
                 <div>
                   <span className="text-[11px] font-mono text-[#d9661f] uppercase tracking-wider block">
@@ -352,7 +361,7 @@ export default function SkillDetailPage() {
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-xs tabular-nums">
+                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-xs tabular-nums">
                   <span className="text-zinc-500">Score:</span>
                   <span
                     className={`font-bold text-sm ${
@@ -369,7 +378,7 @@ export default function SkillDetailPage() {
               </div>
 
               {/* Notice */}
-              <div className="p-3.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-[11px] font-mono text-zinc-600">
+              <div className="p-3.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-[11px] font-mono text-zinc-600">
                 Static analysis inspects AST execution paths for destructive commands (rm -rf, mkfs), secret leaks, and reverse shells.
               </div>
 
@@ -391,7 +400,7 @@ export default function SkillDetailPage() {
                   findings.map((f, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 space-y-2.5"
+                      className="p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200">
@@ -404,7 +413,7 @@ export default function SkillDetailPage() {
                       <h5 className="text-sm font-semibold text-[#111216]">{f.title}</h5>
                       <p className="text-sm text-zinc-600">{f.description}</p>
                       {f.remediation && (
-                        <div className="p-2.5 rounded-lg bg-white border border-zinc-200 text-sm text-zinc-600">
+                        <div className="p-2.5 rounded-lg bg-[#faf8f3] border border-[#dedad0] text-sm text-zinc-600">
                           <span className="text-[#d9661f] font-semibold block">Remediation:</span>
                           <p>{f.remediation}</p>
                         </div>
@@ -418,7 +427,7 @@ export default function SkillDetailPage() {
 
           {/* Tab 3: Versions List */}
           {activeTab === 'versions' && (
-            <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+            <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4">
               <h3 className="text-sm font-bold text-[#111216] font-mono uppercase tracking-wider">
                 Release History &amp; Provenance
               </h3>
@@ -430,7 +439,7 @@ export default function SkillDetailPage() {
                     className={`p-3.5 rounded-xl border font-mono text-xs flex items-center justify-between cursor-pointer transition-colors ${
                       selectedVersion?.id === v.id
                         ? 'bg-[#d9661f]/5 border-[#d9661f]'
-                        : 'bg-[#fafafa] border-zinc-200 hover:border-zinc-300'
+                        : 'bg-[#f2efe8] border-[#dedad0] hover:border-zinc-300'
                     }`}
                   >
                     <div className="space-y-1">
@@ -461,7 +470,7 @@ export default function SkillDetailPage() {
               {/* Form */}
               <form
                 onSubmit={handleReviewSubmit}
-                className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4"
+                className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4"
               >
                 <h4 className="text-sm font-semibold text-[#111216] flex items-center gap-2">
                   <Star className="w-4 h-4 text-[#d9661f]" />
@@ -498,7 +507,7 @@ export default function SkillDetailPage() {
                   value={commentInput}
                   onChange={(e) => setCommentInput(e.target.value)}
                   placeholder="Share your experience using this skill in an AI agent..."
-                  className="w-full p-3 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 transition-colors resize-none"
+                  className="w-full p-3 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 transition-colors resize-none"
                 />
 
                 <div className="flex justify-end">
@@ -522,7 +531,7 @@ export default function SkillDetailPage() {
                   reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-2"
+                      className="p-4 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-2"
                     >
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-semibold text-[#111216]">
@@ -551,11 +560,11 @@ export default function SkillDetailPage() {
         {/* Right Column: Sidebar (4 cols) */}
         <div className="lg:col-span-4 space-y-4">
           {/* 1. Install Box */}
-          <div className="p-5 rounded-2xl bg-white border border-zinc-200 space-y-3">
+          <div className="p-5 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-3">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#d9661f] block font-semibold">
               Install SKILL.md
             </span>
-            <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-xs">
+            <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-xs">
               <div className="flex items-center gap-2 text-[#111216] truncate mr-2">
                 <Terminal className="w-4 h-4 text-[#d9661f] shrink-0" />
                 <span className="truncate select-all" title={curlCommand}>
@@ -564,7 +573,7 @@ export default function SkillDetailPage() {
               </div>
               <button
                 onClick={copyInstall}
-                className="p-1.5 rounded-lg bg-white hover:bg-zinc-100 border border-zinc-200 text-[#111216] transition-colors shrink-0"
+                className="p-1.5 rounded-lg bg-[#faf8f3] hover:bg-zinc-100 border border-[#dedad0] text-[#111216] transition-colors shrink-0"
                 title="Copy curl install command"
               >
                 {copiedInstall ? (
@@ -575,37 +584,57 @@ export default function SkillDetailPage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <a
-                href={rawPath}
-                download="SKILL.md"
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#d9661f] hover:bg-[#c25615] text-white text-xs font-semibold transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download SKILL.md</span>
-              </a>
+            <div className="space-y-2 pt-1">
               <button
                 type="button"
-                onClick={copyMcp}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#fafafa] hover:bg-zinc-100 border border-zinc-200 text-[#111216] text-xs font-medium transition-colors"
+                onClick={copyPrompt}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#111216] hover:bg-zinc-800 text-white text-sm font-semibold transition-colors"
               >
-                {copiedMcp ? (
+                {copiedPrompt ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-700" />
-                    <span>Copied MCP</span>
+                    <Check className="w-4 h-4 text-emerald-400" />
+                    <span>Copied! Paste into ChatGPT or Claude</span>
                   </>
                 ) : (
                   <>
-                    <Code2 className="w-3.5 h-3.5 text-[#d9661f]" />
-                    <span>MCP load_skill</span>
+                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <span>Copy AI Prompt (No-Code)</span>
                   </>
                 )}
               </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={rawPath}
+                  download="SKILL.md"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#d9661f] hover:bg-[#c25615] text-white text-xs font-semibold transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download SKILL.md</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={copyMcp}
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#f2efe8] hover:bg-[#e8e4da] border border-[#dedad0] text-[#111216] text-xs font-medium transition-colors"
+                >
+                  {copiedMcp ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-700" />
+                      <span>Copied MCP</span>
+                    </>
+                  ) : (
+                    <>
+                      <Code2 className="w-3.5 h-3.5 text-[#d9661f]" />
+                      <span>MCP load_skill</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 
           {/* 2. Repository & Source */}
-          <div className="p-5 rounded-2xl bg-white border border-zinc-200 space-y-3 font-mono text-xs">
+          <div className="p-5 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-3 font-mono text-xs">
             <span className="text-[11px] uppercase tracking-wider text-zinc-500 block">
               Repository
             </span>
@@ -632,7 +661,7 @@ export default function SkillDetailPage() {
           </div>
 
           {/* 3. Metadata & License */}
-          <div className="p-5 rounded-2xl bg-white border border-zinc-200 space-y-3 font-mono text-xs">
+          <div className="p-5 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-3 font-mono text-xs">
             <span className="text-[11px] uppercase tracking-wider text-zinc-500 block">
               Package Metadata
             </span>
@@ -683,7 +712,7 @@ export default function SkillDetailPage() {
                     {copiedHash ? 'Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="text-[10px] text-zinc-600 truncate bg-[#fafafa] p-2 rounded-lg border border-zinc-200">
+                <p className="text-[10px] text-zinc-600 truncate bg-[#f2efe8] p-2 rounded-lg border border-[#dedad0]">
                   {selectedVersion.contentHash}
                 </p>
               </div>
@@ -693,7 +722,7 @@ export default function SkillDetailPage() {
           {/* 4. Publisher Card */}
           <Link
             href={`/catalog?q=${encodeURIComponent(skill.publisher?.displayName || '')}`}
-            className="block p-5 rounded-2xl bg-white border border-zinc-200 hover:border-[#d9661f]/60 transition-colors space-y-3 group"
+            className="block p-5 rounded-2xl bg-[#faf8f3] border border-[#dedad0] hover:border-[#d9661f]/60 transition-colors space-y-3 group"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">

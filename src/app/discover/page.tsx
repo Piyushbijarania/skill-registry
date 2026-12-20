@@ -93,7 +93,7 @@ export default function DiscoverPage() {
       {/* Interactive Prompt Box */}
       <form
         onSubmit={handleDiscover}
-        className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4"
+        className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4"
       >
         <div className="space-y-2">
           <label className="text-xs font-semibold text-[#111216] flex items-center justify-between">
@@ -105,7 +105,7 @@ export default function DiscoverPage() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="e.g. I am building a Next.js 15 SaaS application with PostgreSQL and need help with authentication, testing, and production deployment..."
-            className="w-full p-3.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 transition-colors resize-none"
+            className="w-full p-3.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-sm text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] focus:ring-1 focus:ring-[#d9661f]/25 transition-colors resize-none"
           />
         </div>
 
@@ -117,7 +117,7 @@ export default function DiscoverPage() {
               key={idx}
               type="button"
               onClick={() => setPrompt(p)}
-              className="text-[11px] px-2.5 py-1 rounded-full bg-[#fafafa] border border-zinc-200 text-zinc-600 hover:text-[#111216] hover:border-zinc-300 transition-colors truncate max-w-[280px]"
+              className="text-[11px] px-2.5 py-1 rounded-full bg-[#f2efe8] border border-[#dedad0] text-zinc-600 hover:text-[#111216] hover:border-zinc-300 transition-colors truncate max-w-[280px]"
             >
               {p}
             </button>
@@ -158,7 +158,7 @@ export default function DiscoverPage() {
       {result && (
         <div className="space-y-6 animate-in fade-in-50 duration-300">
           {/* Analysis Breakdown Header */}
-          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-3">
+          <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
               <span className="text-zinc-500 font-mono">PARSED GOAL & TECHNOLOGIES</span>
               <span className="text-[#d9661f] font-mono text-[11px] font-semibold">
@@ -180,7 +180,7 @@ export default function DiscoverPage() {
               {result.parsedIntent.taskCategories.map((cat) => (
                 <span
                   key={cat}
-                  className="px-2.5 py-0.5 rounded-full bg-[#fafafa] border border-zinc-200 text-zinc-600 text-xs font-mono"
+                  className="px-2.5 py-0.5 rounded-full bg-[#f2efe8] border border-[#dedad0] text-zinc-600 text-xs font-mono"
                 >
                   {cat}
                 </span>
@@ -195,7 +195,7 @@ export default function DiscoverPage() {
             </h2>
 
             {result.recommendations.length === 0 ? (
-              <div className="text-center py-12 rounded-2xl bg-white border border-zinc-200 p-6 space-y-2">
+              <div className="text-center py-12 rounded-2xl bg-[#faf8f3] border border-[#dedad0] p-6 space-y-2">
                 <p className="text-sm text-[#111216] font-medium">No matching skills found</p>
                 <p className="text-xs text-zinc-500">
                   Try broadening your prompt or checking the public catalog directly.
@@ -205,7 +205,7 @@ export default function DiscoverPage() {
               result.recommendations.map((rec) => (
                 <div
                   key={rec.skillId}
-                  className="p-6 rounded-2xl bg-white border border-zinc-200 hover:border-zinc-300 transition-colors space-y-4"
+                  className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] hover:border-zinc-300 transition-colors space-y-4"
                 >
                   {/* Top Bar: Match Score & Name */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -229,7 +229,7 @@ export default function DiscoverPage() {
                   </div>
 
                   {/* Why Recommended Explanation */}
-                  <div className="p-3.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-zinc-700 leading-relaxed">
+                  <div className="p-3.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs text-zinc-700 leading-relaxed">
                     <span className="text-[#d9661f] font-semibold font-mono mr-1.5">
                       Why Recommended:
                     </span>
@@ -248,7 +248,7 @@ export default function DiscoverPage() {
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-zinc-100 text-xs font-mono">
                     <button
                       onClick={() => copyInstallCommand(rec.slug)}
-                      className="w-full sm:w-auto px-3 py-1.5 rounded-lg bg-[#fafafa] border border-zinc-200 text-[#111216] hover:border-zinc-300 flex items-center gap-1.5 text-xs transition-colors"
+                      className="w-full sm:w-auto px-3 py-1.5 rounded-lg bg-[#f2efe8] border border-[#dedad0] text-[#111216] hover:border-zinc-300 flex items-center gap-1.5 text-xs transition-colors"
                     >
                       {copiedSlug === rec.slug ? (
                         <>

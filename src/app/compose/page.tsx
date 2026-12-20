@@ -156,7 +156,7 @@ export default function ComposePage() {
 
       {/* Mode Switcher */}
       <div className="flex justify-center">
-        <div className="p-1 rounded-xl bg-white border border-zinc-200 flex gap-1">
+        <div className="p-1 rounded-xl bg-[#faf8f3] border border-[#dedad0] flex gap-1">
           <button
             onClick={() => {
               setMode('compose');
@@ -197,7 +197,7 @@ export default function ComposePage() {
       {/* Mode 1: Compose Existing Skills */}
       {mode === 'compose' && (
         <form onSubmit={handleCompose} className="space-y-6">
-          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+          <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4">
             <h3 className="text-base font-semibold text-[#111216] flex items-center gap-2">
               <span className="w-5 h-5 rounded-full bg-[#d9661f]/10 border border-[#d9661f]/25 text-[#d9661f] text-xs flex items-center justify-center font-mono tabular-nums">
                 1
@@ -222,7 +222,7 @@ export default function ComposePage() {
                       className={`p-3.5 rounded-xl border cursor-pointer transition-colors flex items-start justify-between gap-3 ${
                         isSelected
                           ? 'bg-[#d9661f]/10 border-[#d9661f] text-[#111216]'
-                          : 'bg-[#fafafa] border-zinc-200 text-zinc-600 hover:border-zinc-300'
+                          : 'bg-[#f2efe8] border-[#dedad0] text-zinc-600 hover:border-zinc-300'
                       }`}
                     >
                       <div className="space-y-1">
@@ -235,7 +235,7 @@ export default function ComposePage() {
                         className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 mt-0.5 ${
                           isSelected
                             ? 'bg-[#d9661f] border-[#d9661f] text-white'
-                            : 'border-zinc-300 bg-white'
+                            : 'border-zinc-300 bg-[#faf8f3]'
                         }`}
                       >
                         {isSelected && <Check className="w-3 h-3" />}
@@ -251,7 +251,7 @@ export default function ComposePage() {
           </div>
 
           {/* Bundle Metadata */}
-          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+          <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4">
             <h3 className="text-base font-semibold text-[#111216] flex items-center gap-2">
               <span className="w-5 h-5 rounded-full bg-[#d9661f]/10 border border-[#d9661f]/25 text-[#d9661f] text-xs flex items-center justify-center font-mono tabular-nums">
                 2
@@ -268,7 +268,7 @@ export default function ComposePage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Next.js Secure Enterprise Stack"
-                  className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
+                  className="w-full p-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export default function ComposePage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. Combines Next.js App Router patterns with NVIDIA SkillSpector security checks"
-                  className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
+                  className="w-full p-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
                 />
               </div>
             </div>
@@ -294,7 +294,7 @@ export default function ComposePage() {
                 value={customInstructions}
                 onChange={(e) => setCustomInstructions(e.target.value)}
                 placeholder="Specify any custom overrides, e.g. 'Always use strict TypeScript types and enforce Zod validation on API endpoints'..."
-                className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] resize-none"
+                className="w-full p-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] resize-none"
               />
             </div>
 
@@ -315,7 +315,7 @@ export default function ComposePage() {
       {/* Mode 2: Generate from Prompt */}
       {mode === 'generate' && (
         <form onSubmit={handleGenerate} className="space-y-6">
-          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+          <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-4">
             <h3 className="text-base font-semibold text-[#111216] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#d9661f]" />
               Describe Desired Capability
@@ -329,7 +329,7 @@ export default function ComposePage() {
                 value={genName}
                 onChange={(e) => setGenName(e.target.value)}
                 placeholder="e.g. React Accessibility Enforcer"
-                className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
+                className="w-full p-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
               />
             </div>
 
@@ -341,7 +341,7 @@ export default function ComposePage() {
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="Describe what the AI agent skill should do, what coding patterns it should enforce, and any specific unit test requirements..."
-                className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] resize-none"
+                className="w-full p-2.5 rounded-xl bg-[#f2efe8] border border-[#dedad0] text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] resize-none"
               />
             </div>
 
@@ -362,7 +362,7 @@ export default function ComposePage() {
       {/* Result Inspection & Exporter Section */}
       {result && (
         <div className="space-y-6 animate-in fade-in-50 duration-300">
-          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-6">
+          <div className="p-6 rounded-2xl bg-[#faf8f3] border border-[#dedad0] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 pb-4">
               <div>
                 <span className="text-xs font-mono text-[#d9661f] block">RESULT &amp; PROVENANCE</span>
@@ -375,7 +375,7 @@ export default function ComposePage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={copySkillContent}
-                  className="px-3.5 py-2 rounded-xl bg-[#fafafa] hover:bg-zinc-100 border border-zinc-200 text-[#111216] text-xs font-mono flex items-center gap-1.5 transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-[#f2efe8] hover:bg-zinc-100 border border-[#dedad0] text-[#111216] text-xs font-mono flex items-center gap-1.5 transition-colors"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? 'Copied' : 'Copy'}
@@ -393,7 +393,7 @@ export default function ComposePage() {
             {/* Provenance & Security Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Provenance Box */}
-              <div className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] space-y-2 text-xs">
                 <span className="text-[#d9661f] font-mono font-semibold block">
                   Provenance &amp; License Attribution
                 </span>
@@ -416,7 +416,7 @@ export default function ComposePage() {
               </div>
 
               {/* Independent Audit Box */}
-              <div className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] space-y-2 text-xs">
                 <span className="text-[#d9661f] font-mono font-semibold block">
                   Independent Security Audit
                 </span>
@@ -450,7 +450,7 @@ export default function ComposePage() {
                 <FileCode className="w-3.5 h-3.5 text-[#d9661f]" />
                 Preview: Generated SKILL.md
               </span>
-              <pre className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-xs text-[#111216] whitespace-pre-wrap max-h-72 overflow-y-auto leading-relaxed">
+              <pre className="p-4 rounded-xl bg-[#f2efe8] border border-[#dedad0] font-mono text-xs text-[#111216] whitespace-pre-wrap max-h-72 overflow-y-auto leading-relaxed">
                 {result.exportContent}
               </pre>
             </div>
