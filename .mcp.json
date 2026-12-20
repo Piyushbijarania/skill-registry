@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "skill-registry": {
+      "command": "node",
+      "args": ["backend/dist/mcp/stdio.js"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    }
+  }
+}

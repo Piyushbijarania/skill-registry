@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/env';
 import { apiV1Router } from './routes';
+import { mcpRoutes } from './routes/mcp.routes';
 import { notFoundHandler, errorHandler } from './middlewares/errorHandler';
 import { sendSuccess } from './utils/apiResponse';
 
@@ -46,13 +47,15 @@ export const createApp = (): Application => {
         service: 'AI-Powered Agent Skill Registry API',
         version: '1.0.0',
         documentation: '/api/v1/health',
+        mcpEndpoint: '/mcp',
       },
       'Welcome to the AI Skill Registry API'
     );
   });
 
-  // 5. Versioned API Routes (/api/v1)
+  // 5. Versioned API Routes (/api/v1) & Streamable HTTP MCP Endpoint (/mcp)
   app.use('/api/v1', apiV1Router);
+  app.use('/mcp', mcpRoutes);
 
   // 6. 404 Route Catch-All (must be registered after all valid routes)
   app.use(notFoundHandler);
