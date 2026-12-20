@@ -31,6 +31,11 @@ export function Navbar() {
       ) {
         e.preventDefault();
         searchInputRef.current?.focus();
+      } else if (
+        e.key === 'Escape' &&
+        document.activeElement === searchInputRef.current
+      ) {
+        searchInputRef.current?.blur();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -46,31 +51,27 @@ export function Navbar() {
     }
   };
 
-  const navLinkClass = (href: string, accent = false) => {
+  const navLinkClass = (href: string) => {
     const active = pathname === href || pathname.startsWith(`${href}/`);
     if (active) {
-      return 'px-2.5 py-1.5 rounded-md bg-[#1f2127] text-[#f4f4f5] border border-[#2e3039] transition-colors flex items-center gap-1.5';
+      return 'px-2.5 py-1.5 rounded-md bg-[#1c1e24] text-[#f4f4f5] border border-[#2f323d] transition-colors flex items-center gap-1.5';
     }
-    if (accent) {
-      return 'px-2.5 py-1.5 rounded-md text-teal-400 hover:text-teal-300 hover:bg-teal-500/10 transition-colors flex items-center gap-1.5';
-    }
-    return 'px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#f4f4f5] hover:bg-[#18191e] transition-colors flex items-center gap-1.5';
+    return 'px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#f4f4f5] hover:bg-[#16171c] border border-transparent transition-colors flex items-center gap-1.5';
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#22242c] bg-[#121316]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-[#24262e] bg-[#0f1013]/95 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="p-1.5 rounded-lg bg-[#18191e] border border-[#2e3039] flex items-center justify-center group-hover:border-teal-500/50 transition-colors">
-            <Logo className="w-5 h-5" />
+          <div className="p-1.5 rounded-md bg-[#16171c] border border-[#24262e] flex items-center justify-center group-hover:border-[#e07a2b]/60 transition-colors">
+            <Logo className="w-4 h-4" />
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-semibold tracking-tight text-[#f4f4f5] group-hover:text-white transition-colors text-sm">
+            <span className="font-mono font-semibold tracking-tight text-[#f4f4f5] group-hover:text-white transition-colors text-sm">
               skill-registry
             </span>
-            <span className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-teal-500/10 border border-teal-500/20 text-[10px] text-teal-400 font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
+            <span className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-[#16171c] border border-[#24262e] text-[10px] text-amber-400 font-mono uppercase tracking-wider">
               MCP
             </span>
           </div>
@@ -89,17 +90,20 @@ export function Navbar() {
               value={navSearch}
               onChange={(e) => setNavSearch(e.target.value)}
               placeholder="Search skills, publishers, or slugs..."
-              className="w-full pl-9 pr-14 py-1.5 rounded-lg bg-[#18191e] border border-[#2a2c35] text-xs text-[#f4f4f5] placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/70 focus:ring-1 focus:ring-teal-500/30 transition-all font-mono"
+              className="w-full pl-9 pr-14 py-1.5 rounded-md bg-[#16171c] border border-[#24262e] text-xs text-[#f4f4f5] placeholder:text-zinc-500 focus:outline-none focus:border-[#e07a2b] focus:ring-1 focus:ring-[#e07a2b]/30 transition-colors font-mono"
             />
             {navSearch.trim() ? (
               <button
                 type="submit"
-                className="absolute right-1 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-teal-500 text-[#121316] text-[10px] font-semibold transition-colors"
+                className="absolute right-1 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-[#e07a2b] hover:bg-amber-500 text-[#0f1013] text-[10px] font-mono font-semibold transition-colors"
               >
                 Go
               </button>
             ) : (
-              <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-[#22242c] border border-[#2e3039] text-[10px] font-mono text-zinc-500 pointer-events-none">
+              <kbd
+                title="Press / to search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-[#0f1013] border border-[#24262e] text-[10px] font-mono text-zinc-500 pointer-events-none"
+              >
                 /
               </kbd>
             )}
@@ -112,8 +116,8 @@ export function Navbar() {
             <Compass className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Catalog</span>
           </Link>
-          <Link href="/discover" className={navLinkClass('/discover', true)}>
-            <Sparkles className="w-3.5 h-3.5" />
+          <Link href="/discover" className={navLinkClass('/discover')}>
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span className="hidden md:inline">Discover</span>
           </Link>
           <Link href="/compose" className={navLinkClass('/compose')}>
@@ -128,7 +132,7 @@ export function Navbar() {
             href="https://github.com/Piyushbijarania/skill-registry"
             target="_blank"
             rel="noreferrer"
-            className="p-1.5 text-zinc-400 hover:text-[#f4f4f5] hover:bg-[#18191e] rounded-md transition-colors"
+            className="p-1.5 text-zinc-400 hover:text-[#f4f4f5] hover:bg-[#16171c] rounded-md transition-colors"
             title="GitHub Repository"
           >
             <Github className="w-4 h-4" />
@@ -136,20 +140,20 @@ export function Navbar() {
 
           {user ? (
             <div className="flex items-center gap-1.5">
-              <div className="flex items-center gap-2 px-2 py-1 rounded-lg bg-[#18191e] border border-[#2e3039] text-xs">
-                <div className="w-4 h-4 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center">
+              <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-[#16171c] border border-[#24262e] text-xs">
+                <div className="w-4 h-4 rounded bg-amber-500/15 text-amber-400 flex items-center justify-center">
                   <UserIcon className="w-2.5 h-2.5" />
                 </div>
                 <span className="font-medium text-[#f4f4f5] text-xs hidden sm:inline">
                   {user.displayName}
                 </span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#262830] text-teal-400 uppercase font-mono">
+                <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#0f1013] border border-[#24262e] text-amber-400 uppercase font-mono">
                   {user.role}
                 </span>
               </div>
               <button
                 onClick={logout}
-                className="p-1.5 text-zinc-400 hover:text-rose-400 hover:bg-[#18191e] rounded-md transition-colors"
+                className="p-1.5 text-zinc-400 hover:text-rose-400 hover:bg-[#16171c] rounded-md transition-colors"
                 title="Log out"
               >
                 <LogOut className="w-4 h-4" />
@@ -159,13 +163,13 @@ export function Navbar() {
             <div className="flex items-center gap-1.5">
               <Link
                 href="/auth/login"
-                className="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[#18191e] hover:bg-[#262830] text-zinc-300 border border-[#2e3039] transition-colors"
+                className="text-xs font-medium px-2.5 py-1.5 rounded-md bg-[#16171c] hover:bg-[#1c1e24] text-zinc-300 border border-[#24262e] transition-colors"
               >
                 Sign in
               </Link>
               <Link
                 href="/auth/register"
-                className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-[#121316] transition-colors"
+                className="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-[#e07a2b] hover:bg-amber-500 text-[#0f1013] transition-colors"
               >
                 Register
               </Link>

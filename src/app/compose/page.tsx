@@ -139,17 +139,16 @@ export default function ComposePage() {
   };
 
   return (
-    <div className="space-y-10 pb-20 max-w-5xl mx-auto">
+    <div className="space-y-10 pb-20 max-w-5xl mx-auto animate-enter">
       {/* Header */}
       <div className="text-center space-y-3 pt-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-mono">
-          <Layers className="w-3.5 h-3.5" />
-          <span>Composition Engine • Provenance & License Tracking</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#f4f4f5]">
-          Skill Composer & Builder
+        <p className="font-mono text-[11px] uppercase tracking-widest text-[#d9661f]">
+          Composition Engine · Provenance &amp; License Tracking
+        </p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#111216]">
+          Skill Composer &amp; Builder
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-zinc-600 max-w-xl mx-auto leading-relaxed">
           Combine existing audited skills into custom bundles or generate custom agent instructions.
           Preserves open-source license attribution and audits the output.
         </p>
@@ -157,16 +156,16 @@ export default function ComposePage() {
 
       {/* Mode Switcher */}
       <div className="flex justify-center">
-        <div className="p-1 rounded-xl bg-[#18191e] border border-[#2e3039] flex gap-1">
+        <div className="p-1 rounded-xl bg-white border border-zinc-200 flex gap-1">
           <button
             onClick={() => {
               setMode('compose');
               setResult(null);
             }}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'compose'
-                ? 'bg-teal-500 text-[#121316] shadow-md shadow-teal-500/20'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#d9661f] text-white'
+                : 'text-zinc-600 hover:text-[#111216]'
             }`}
           >
             Compose Multiple Skills
@@ -176,10 +175,10 @@ export default function ComposePage() {
               setMode('generate');
               setResult(null);
             }}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'generate'
-                ? 'bg-teal-500 text-[#121316] shadow-md shadow-teal-500/20'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#d9661f] text-white'
+                : 'text-zinc-600 hover:text-[#111216]'
             }`}
           >
             Generate from Prompt
@@ -189,7 +188,7 @@ export default function ComposePage() {
 
       {/* Error Alert */}
       {error && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -198,18 +197,18 @@ export default function ComposePage() {
       {/* Mode 1: Compose Existing Skills */}
       {mode === 'compose' && (
         <form onSubmit={handleCompose} className="space-y-6">
-          <div className="p-6 rounded-2xl bg-[#18191e]/80 border border-[#2e3039] space-y-4 shadow-xl backdrop-blur-xl">
-            <h3 className="text-base font-bold text-[#f4f4f5] flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 text-xs flex items-center justify-center font-mono">
+          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+            <h3 className="text-base font-semibold text-[#111216] flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-[#d9661f]/10 border border-[#d9661f]/25 text-[#d9661f] text-xs flex items-center justify-center font-mono tabular-nums">
                 1
               </span>
               Select Building Blocks (Choose 2 or more skills)
             </h3>
 
             {isLoadingSkills ? (
-              <div className="text-xs text-zinc-400 animate-pulse">Loading indexed skills...</div>
+              <div className="text-xs text-zinc-500 animate-pulse">Loading indexed skills...</div>
             ) : availableSkills.length === 0 ? (
-              <div className="text-xs text-zinc-400">No skills available to compose yet.</div>
+              <div className="text-xs text-zinc-500">No skills available to compose yet.</div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto p-1">
                 {availableSkills.map((sk) => {
@@ -220,23 +219,23 @@ export default function ComposePage() {
                     <div
                       key={sk.id}
                       onClick={() => ver && toggleSelectSkill(ver.id)}
-                      className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-start justify-between gap-3 ${
+                      className={`p-3.5 rounded-xl border cursor-pointer transition-colors flex items-start justify-between gap-3 ${
                         isSelected
-                          ? 'bg-teal-500/15 border-teal-500 text-[#f4f4f5]'
-                          : 'bg-[#121316]/70 border border-[#2e3039] text-zinc-400 hover:border-zinc-700'
+                          ? 'bg-[#d9661f]/10 border-[#d9661f] text-[#111216]'
+                          : 'bg-[#fafafa] border-zinc-200 text-zinc-600 hover:border-zinc-300'
                       }`}
                     >
                       <div className="space-y-1">
-                        <div className="text-xs font-semibold text-[#f4f4f5]">{sk.name}</div>
-                        <div className="font-mono text-[11px] text-zinc-400">
-                          v{ver?.version || '1.0.0'} • {ver?.license || 'MIT'}
+                        <div className="text-xs font-semibold text-[#111216]">{sk.name}</div>
+                        <div className="font-mono text-[11px] text-zinc-500 tabular-nums">
+                          v{ver?.version || '1.0.0'} · {ver?.license || 'MIT'}
                         </div>
                       </div>
                       <div
-                        className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
+                        className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 mt-0.5 ${
                           isSelected
-                            ? 'bg-teal-500 border-teal-400 text-[#121316]'
-                            : 'border-zinc-700 bg-zinc-900'
+                            ? 'bg-[#d9661f] border-[#d9661f] text-white'
+                            : 'border-zinc-300 bg-white'
                         }`}
                       >
                         {isSelected && <Check className="w-3 h-3" />}
@@ -246,56 +245,56 @@ export default function ComposePage() {
                 })}
               </div>
             )}
-            <p className="text-[11px] text-zinc-400 font-mono">
+            <p className="text-[11px] text-zinc-500 font-mono tabular-nums">
               Selected: {selectedVersionIds.length} skills (minimum 2 required)
             </p>
           </div>
 
           {/* Bundle Metadata */}
-          <div className="p-6 rounded-2xl bg-[#18191e]/80 border border-[#2e3039] space-y-4 shadow-xl backdrop-blur-xl">
-            <h3 className="text-base font-bold text-[#f4f4f5] flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 text-xs flex items-center justify-center font-mono">
+          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+            <h3 className="text-base font-semibold text-[#111216] flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-[#d9661f]/10 border border-[#d9661f]/25 text-[#d9661f] text-xs flex items-center justify-center font-mono tabular-nums">
                 2
               </span>
-              Bundle Metadata & Custom Rules
+              Bundle Metadata &amp; Custom Rules
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-300">Composed Skill Name</label>
+                <label className="text-xs font-medium text-[#111216]">Composed Skill Name</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Next.js Secure Enterprise Stack"
-                  className="w-full p-2.5 rounded-lg bg-[#121316] border border-[#2e3039] text-xs text-[#f4f4f5] placeholder:text-zinc-600 focus:outline-none focus:border-teal-500"
+                  className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-300">Description</label>
+                <label className="text-xs font-medium text-[#111216]">Description</label>
                 <input
                   type="text"
                   required
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. Combines Next.js App Router patterns with NVIDIA SkillSpector security checks"
-                  className="w-full p-2.5 rounded-lg bg-[#121316] border border-[#2e3039] text-xs text-[#f4f4f5] placeholder:text-zinc-600 focus:outline-none focus:border-teal-500"
+                  className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-300">
-                Custom Instructions & Overrides (Optional)
+              <label className="text-xs font-medium text-[#111216]">
+                Custom Instructions &amp; Overrides (Optional)
               </label>
               <textarea
                 rows={3}
                 value={customInstructions}
                 onChange={(e) => setCustomInstructions(e.target.value)}
                 placeholder="Specify any custom overrides, e.g. 'Always use strict TypeScript types and enforce Zod validation on API endpoints'..."
-                className="w-full p-2.5 rounded-lg bg-[#121316] border border-[#2e3039] text-xs text-[#f4f4f5] placeholder:text-zinc-600 focus:outline-none focus:border-teal-500 resize-none"
+                className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] resize-none"
               />
             </div>
 
@@ -303,7 +302,7 @@ export default function ComposePage() {
               <button
                 type="submit"
                 disabled={isProcessing || selectedVersionIds.length < 2}
-                className="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-[#121316] font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-teal-500/25 transition-all disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-[#d9661f] hover:bg-[#c25615] text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-colors disabled:opacity-50"
               >
                 {isProcessing ? 'Composing & Auditing...' : 'Compose Skill Bundle'}
                 <ArrowRight className="w-4 h-4 ml-1" />
@@ -316,33 +315,33 @@ export default function ComposePage() {
       {/* Mode 2: Generate from Prompt */}
       {mode === 'generate' && (
         <form onSubmit={handleGenerate} className="space-y-6">
-          <div className="p-6 rounded-2xl bg-[#18191e]/80 border border-[#2e3039] space-y-4 shadow-xl backdrop-blur-xl">
-            <h3 className="text-base font-bold text-[#f4f4f5] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-teal-400" />
+          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+            <h3 className="text-base font-semibold text-[#111216] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#d9661f]" />
               Describe Desired Capability
             </h3>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-300">Skill Name</label>
+              <label className="text-xs font-medium text-[#111216]">Skill Name</label>
               <input
                 type="text"
                 required
                 value={genName}
                 onChange={(e) => setGenName(e.target.value)}
                 placeholder="e.g. React Accessibility Enforcer"
-                className="w-full p-2.5 rounded-lg bg-[#121316] border border-[#2e3039] text-xs text-[#f4f4f5] placeholder:text-zinc-600 focus:outline-none focus:border-teal-500"
+                className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-300">Prompt / Requirements</label>
+              <label className="text-xs font-medium text-[#111216]">Prompt / Requirements</label>
               <textarea
                 rows={4}
                 required
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="Describe what the AI agent skill should do, what coding patterns it should enforce, and any specific unit test requirements..."
-                className="w-full p-2.5 rounded-lg bg-[#121316] border border-[#2e3039] text-xs text-[#f4f4f5] placeholder:text-zinc-600 focus:outline-none focus:border-teal-500 resize-none"
+                className="w-full p-2.5 rounded-xl bg-[#fafafa] border border-zinc-200 text-xs text-[#111216] placeholder:text-zinc-400 focus:outline-none focus:border-[#d9661f] resize-none"
               />
             </div>
 
@@ -350,7 +349,7 @@ export default function ComposePage() {
               <button
                 type="submit"
                 disabled={isProcessing || !genName || !prompt}
-                className="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-[#121316] font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-teal-500/25 transition-all disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-[#d9661f] hover:bg-[#c25615] text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-colors disabled:opacity-50"
               >
                 {isProcessing ? 'Generating Skill...' : 'Generate Skill'}
                 <Sparkles className="w-4 h-4 ml-1" />
@@ -363,11 +362,11 @@ export default function ComposePage() {
       {/* Result Inspection & Exporter Section */}
       {result && (
         <div className="space-y-6 animate-in fade-in-50 duration-300">
-          <div className="p-6 rounded-2xl bg-[#18191e]/80 border border-[#2e3039] space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#2e3039] pb-4">
+          <div className="p-6 rounded-2xl bg-white border border-zinc-200 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 pb-4">
               <div>
-                <span className="text-xs font-mono text-teal-400 block">RESULT & PROVENANCE</span>
-                <h3 className="text-xl font-bold text-[#f4f4f5]">
+                <span className="text-xs font-mono text-[#d9661f] block">RESULT &amp; PROVENANCE</span>
+                <h3 className="text-xl font-bold text-[#111216]">
                   {result.generatedSkill?.name || 'Composed Skill'}
                 </h3>
               </div>
@@ -376,14 +375,14 @@ export default function ComposePage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={copySkillContent}
-                  className="px-3.5 py-2 rounded-xl bg-[#262830] hover:bg-[#2e3039] text-[#f4f4f5] text-xs font-mono flex items-center gap-1.5 transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-[#fafafa] hover:bg-zinc-100 border border-zinc-200 text-[#111216] text-xs font-mono flex items-center gap-1.5 transition-colors"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? 'Copied' : 'Copy'}
                 </button>
                 <button
                   onClick={downloadSkillFile}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition-all hover:scale-102"
+                  className="px-4 py-2 rounded-xl bg-[#d9661f] hover:bg-[#c25615] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download SKILL.md
@@ -394,22 +393,22 @@ export default function ComposePage() {
             {/* Provenance & Security Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Provenance Box */}
-              <div className="p-4 rounded-xl bg-[#121316] border border-[#2e3039] space-y-2 text-xs">
-                <span className="text-teal-400 font-mono font-semibold block">
-                  Provenance & License Attribution
+              <div className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 space-y-2 text-xs">
+                <span className="text-[#d9661f] font-mono font-semibold block">
+                  Provenance &amp; License Attribution
                 </span>
-                <p className="text-zinc-300">
+                <p className="text-zinc-600">
                   Combined Licenses:{' '}
-                  <span className="font-mono text-[#f4f4f5] font-medium">
+                  <span className="font-mono text-[#111216] font-medium">
                     {result.provenance?.combinedLicenses?.join(', ') || 'MIT'}
                   </span>
                 </p>
                 {result.provenance?.parentSkills && (
                   <div className="space-y-1 pt-1">
-                    <span className="text-[11px] text-zinc-400 block font-mono">Parent Lineage:</span>
+                    <span className="text-[11px] text-zinc-500 block font-mono">Parent Lineage:</span>
                     {result.provenance.parentSkills.map((p: any, idx: number) => (
-                      <div key={idx} className="font-mono text-[11px] text-zinc-400 flex items-center gap-1">
-                        • {p.name} (v{p.version}) [{p.license}]
+                      <div key={idx} className="font-mono text-[11px] text-zinc-600 flex items-center gap-1 tabular-nums">
+                        · {p.name} (v{p.version}) [{p.license}]
                       </div>
                     ))}
                   </div>
@@ -417,41 +416,41 @@ export default function ComposePage() {
               </div>
 
               {/* Independent Audit Box */}
-              <div className="p-4 rounded-xl bg-[#121316] border border-[#2e3039] space-y-2 text-xs">
-                <span className="text-teal-400 font-mono font-semibold block">
+              <div className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 space-y-2 text-xs">
+                <span className="text-[#d9661f] font-mono font-semibold block">
                   Independent Security Audit
                 </span>
                 <div className="flex items-center gap-2">
                   <span
-                    className={`font-mono text-base font-bold ${
+                    className={`font-mono text-base font-bold tabular-nums ${
                       result.securityAssessment?.score >= 80
-                        ? 'text-emerald-400'
+                        ? 'text-emerald-700'
                         : result.securityAssessment?.score >= 50
-                        ? 'text-amber-400'
-                        : 'text-rose-400'
+                        ? 'text-amber-700'
+                        : 'text-rose-700'
                     }`}
                   >
                     Score: {result.securityAssessment?.score}/100
                   </span>
-                  <span className="font-mono text-zinc-400 uppercase text-[11px]">
+                  <span className="font-mono text-zinc-500 uppercase text-[11px]">
                     ({result.securityAssessment?.status})
                   </span>
                 </div>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-zinc-600">
                   {result.securityAssessment?.status === 'CLEAN'
-                    ? '✔ Zero destructive commands detected in composed output.'
-                    : '⚠️ Review detected findings before installing.'}
+                    ? 'PASS — Zero destructive commands detected in composed output.'
+                    : 'Review detected findings before installing.'}
                 </p>
               </div>
             </div>
 
             {/* Live SKILL.md Content Preview */}
             <div className="space-y-2">
-              <span className="text-xs font-mono text-zinc-400 block flex items-center gap-1.5">
-                <FileCode className="w-3.5 h-3.5 text-teal-400" />
+              <span className="text-xs font-mono text-zinc-500 flex items-center gap-1.5">
+                <FileCode className="w-3.5 h-3.5 text-[#d9661f]" />
                 Preview: Generated SKILL.md
               </span>
-              <pre className="p-4 rounded-xl bg-[#121316] border border-[#2e3039] font-mono text-xs text-zinc-300 whitespace-pre-wrap max-h-72 overflow-y-auto leading-relaxed">
+              <pre className="p-4 rounded-xl bg-[#fafafa] border border-zinc-200 font-mono text-xs text-[#111216] whitespace-pre-wrap max-h-72 overflow-y-auto leading-relaxed">
                 {result.exportContent}
               </pre>
             </div>

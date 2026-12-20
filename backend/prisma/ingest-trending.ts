@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import crypto from 'crypto';
 import { skillSpectorAdapter } from '../src/adapters/security/skillspector.adapter';
+import { EXTRA_PUBLISHERS, EXTRA_SKILLS } from './skills-catalog-extra';
 
 const prisma = new PrismaClient();
 
@@ -40,6 +41,26 @@ const PUBLISHERS: SeedPublisher[] = [
   { email: 'oss@better-auth.com', displayName: 'Better Auth', role: 'PUBLISHER' },
   { email: 'team@expo.dev', displayName: 'Expo', role: 'PUBLISHER' },
   { email: 'oss@remotion.dev', displayName: 'Remotion', role: 'PUBLISHER' },
+  { email: 'tiangolo@fastapi.tiangolo.com', displayName: 'FastAPI (Sebastián Ramírez)', role: 'PUBLISHER' },
+  { email: 'gvre@python-skills.dev', displayName: 'Giannis Vrentzos (gvre)', role: 'PUBLISHER' },
+  { email: 'oss@full-stack-skills.dev', displayName: 'full-stack-skills', role: 'PUBLISHER' },
+  { email: 'samber@golang-skills.dev', displayName: 'Samuel Berthe (samber)', role: 'PUBLISHER' },
+  { email: 'oss@docker.com', displayName: 'Docker', role: 'PUBLISHER' },
+  { email: 'lukas@kubeshark.co', displayName: 'Lukas Niessen', role: 'PUBLISHER' },
+  { email: 'harshhaa@devops-skills.dev', displayName: 'Harshhaa (NotHarshhaa)', role: 'PUBLISHER' },
+  { email: 'playwright@microsoft.com', displayName: 'Microsoft', role: 'PUBLISHER' },
+  { email: 'agamm@owasp-skills.dev', displayName: 'agamm (OWASP ASVS)', role: 'PUBLISHER' },
+  { email: 'oss@currents.dev', displayName: 'Currents.dev', role: 'PUBLISHER' },
+  { email: 'antfu@nuxt.com', displayName: 'Anthony Fu', role: 'PUBLISHER' },
+  { email: 'matt@totaltypescript.com', displayName: 'Matt Pocock', role: 'PUBLISHER' },
+  { email: 'addy@addyosmani.com', displayName: 'Addy Osmani', role: 'PUBLISHER' },
+  { email: 'julien@ibelick.com', displayName: 'Julien Thibeaut (ibelick)', role: 'PUBLISHER' },
+  { email: 'seth@wshobson.dev', displayName: 'Seth Hobson (wshobson)', role: 'PUBLISHER' },
+  { email: 'oss@vuejs.org', displayName: 'Vue.js AI', role: 'PUBLISHER' },
+  { email: 'oss@svelte.dev', displayName: 'Svelte', role: 'PUBLISHER' },
+  { email: 'oss@nuxt.com', displayName: 'Nuxt', role: 'PUBLISHER' },
+  { email: 'oss@trpc.io', displayName: 'tRPC', role: 'PUBLISHER' },
+  { email: 'oss@apollographql.com', displayName: 'Apollo GraphQL', role: 'PUBLISHER' },
 ];
 
 const TRENDING_SKILLS: SeedSkill[] = [
@@ -506,13 +527,559 @@ description: Accessibility, keyboard navigation, and web design-system review gu
 - Verify color contrast, heading hierarchy, and landmark roles (\`<header>\`, \`<main>\`, \`<footer>\`).
 - Test responsive behavior across desktop, tablet, and mobile viewports without horizontal overflow.`,
   },
+  // --- Backend, Infra, Languages, DevOps & Security (12) ---
+  {
+    slug: 'fastapi',
+    name: 'FastAPI Official Skill',
+    description:
+      'Official FastAPI agent skill defining idiomatic path operations, Annotated parameter validation, async/sync concurrency boundaries, and lifespan-scoped dependency injection.',
+    publisherEmail: 'tiangolo@fastapi.tiangolo.com',
+    sourceUrl: 'https://github.com/fastapi/fastapi/blob/master/.agents/skills/fastapi/SKILL.md',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 98,
+    readmeContent: `---
+name: fastapi
+description: Official FastAPI patterns for Annotated params, async/sync concurrency, and lifespan DI.
+---
+
+# FastAPI Official Skill
+
+## Core Rules
+- Declare path, query, header, and cookie parameters with \`typing.Annotated\` and parameter defaults; never use \`...\` for required fields.
+- Use \`async def\` strictly for non-blocking async I/O; use regular \`def\` for blocking code so FastAPI offloads it to the thread pool.
+- Extract shared logic into reusable \`Annotated[..., Depends(...)]\` type aliases and use \`scope="lifespan"\` for DB pools.
+- Always declare return types or \`response_model\` on path operations for OpenAPI schema generation and response filtering.`,
+  },
+  {
+    slug: 'python-developer',
+    name: 'Modern Python Developer',
+    description:
+      'Production Python 3.12+ engineering skill enforcing modern toolchain standards (uv, Ruff, mypy/ty, pytest), strict typing, and clean src/ project layouts.',
+    publisherEmail: 'gvre@python-skills.dev',
+    sourceUrl: 'https://github.com/gvre/skills/blob/main/skills/python-developer/SKILL.md',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 96,
+    readmeContent: `---
+name: python-developer
+description: Modern Python 3.12+ engineering with uv, Ruff, mypy/ty, pytest, and src/ layouts.
+---
+
+# Modern Python Developer
+
+## Standards
+- Manage dependencies and run tools exclusively via \`uv\` (\`uv run pytest\`, \`uv run ruff check .\`).
+- Enforce \`ruff\` for linting/formatting and \`mypy\`/\`ty\` for strict static type checking across all modules.
+- Use a clean \`src/\` package layout with centralized configuration in \`pyproject.toml\`.
+- Adopt Python 3.12+ idioms: \`def func[T]()\` generics, \`type\` statements, pattern matching, and exception groups.`,
+  },
+  {
+    slug: 'rust-skills',
+    name: 'Rust Production Skills',
+    description:
+      'Modular Rust engineering skill suite covering strict Clippy lint layering, ergonomic error handling, and deadlock-free Tokio async patterns.',
+    publisherEmail: 'oss@full-stack-skills.dev',
+    sourceUrl: 'https://github.com/full-stack-skills/rust-skills',
+    version: '1.0.0',
+    license: 'Apache-2.0',
+    qualityScore: 97,
+    readmeContent: `---
+name: rust-skills
+description: Production Rust engineering with strict Clippy gates, thiserror/anyhow, and Tokio async safety.
+---
+
+# Rust Production Skills
+
+## Verification Gates
+- Pass \`cargo fmt --all -- --check\`, \`cargo test --all-targets\`, and \`cargo clippy --all-targets -- -D warnings\`.
+- Prefer \`#[expect(lint_name)]\` (Rust 1.81+) over \`#[allow(...)]\` so stale suppressions are caught.
+- Forbid \`.unwrap()\` and \`.expect()\` in production paths; use \`thiserror\` for libraries and \`anyhow\` for apps.
+- Never hold \`std::sync::MutexGuard\` across \`.await\` points; use \`tokio::sync::Mutex\` or \`Arc\` state sharing.`,
+  },
+  {
+    slug: 'golang-error-handling',
+    name: 'Golang Error Handling',
+    description:
+      'Go reliability engineering skill enforcing explicit error wrapping, inspection chains, and zero-noise single-layer error handling.',
+    publisherEmail: 'samber@golang-skills.dev',
+    sourceUrl: 'https://github.com/samber/cc-skills-golang/blob/main/skills/golang-error-handling/SKILL.md',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 95,
+    readmeContent: `---
+name: golang-error-handling
+description: Explicit Go error wrapping, inspection chains, and single-layer error handling.
+---
+
+# Golang Error Handling
+
+## Rules
+- Never discard returned errors with \`_\`; always handle or propagate them.
+- Wrap internal errors with \`fmt.Errorf("...: %w", err)\` and use \`%v\` at external boundaries.
+- Follow the Single Handling Rule: log an error OR return it at a given layer, never both.
+- Keep error strings lowercase without trailing punctuation, and inspect chains with \`errors.Is\`, \`errors.As\`, and \`errors.Join\`.`,
+  },
+  {
+    slug: 'golang-testing',
+    name: 'Golang Testing',
+    description:
+      'Idiomatic Go testing skill focused on table-driven subtests, parallel test isolation, build-tag separation, and goroutine leak detection.',
+    publisherEmail: 'samber@golang-skills.dev',
+    sourceUrl: 'https://github.com/samber/cc-skills-golang/blob/main/skills/golang-testing/SKILL.md',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 95,
+    readmeContent: `---
+name: golang-testing
+description: Table-driven Go subtests, parallel isolation, build tags, and goroutine leak checks.
+---
+
+# Golang Testing
+
+## Patterns
+- Structure table-driven tests with named subtests via \`t.Run(tc.name, func(t *testing.T) { ... })\`.
+- Keep unit tests order-independent and parallel-safe with \`t.Parallel()\`.
+- Isolate integration tests using build tags (\`//go:build integration\`).
+- Verify concurrent code against goroutine leaks using \`uber-go/goleak\`.`,
+  },
+  {
+    slug: 'docker-build-strategies',
+    name: 'Docker Build Strategies',
+    description:
+      'Official Docker skill providing patterns for multi-stage Dockerfiles, BuildKit cache and secret mounts, and minimal hardened container images.',
+    publisherEmail: 'oss@docker.com',
+    sourceUrl: 'https://github.com/docker/skills/blob/main/skills/docker-build-strategies/SKILL.md',
+    version: '1.0.0',
+    license: 'Apache-2.0',
+    qualityScore: 97,
+    readmeContent: `---
+name: docker-build-strategies
+description: Multi-stage Dockerfiles, BuildKit cache/secret mounts, and hardened runtime images.
+---
+
+# Docker Build Strategies
+
+## Guidelines
+- Use multi-stage builds to separate build toolchains from minimal runtime images.
+- Leverage BuildKit \`--mount=type=cache\` and \`--mount=type=bind\` for fast, clean builds.
+- Never bake credentials into image layers; use BuildKit \`--mount=type=secret\`.
+- Pin base image versions, run as non-root users, and order layers for cache reuse.`,
+  },
+  {
+    slug: 'docker-compose-patterns',
+    name: 'Docker Compose Patterns',
+    description:
+      'Official Docker skill defining production-grade Compose multi-service wiring, healthcheck-gated startup ordering, and live-reload workflows.',
+    publisherEmail: 'oss@docker.com',
+    sourceUrl: 'https://github.com/docker/skills/blob/main/skills/docker-compose-patterns/SKILL.md',
+    version: '1.0.0',
+    license: 'Apache-2.0',
+    qualityScore: 96,
+    readmeContent: `---
+name: docker-compose-patterns
+description: Healthcheck-gated Compose service wiring and deterministic develop.watch workflows.
+---
+
+# Docker Compose Patterns
+
+## Rules
+- Gate service startup with \`depends_on\` using \`condition: service_healthy\` rather than \`service_started\`.
+- Define explicit \`healthcheck\` probes for every stateful or dependent service.
+- Use Compose \`develop.watch\` (\`sync\`, \`rebuild\`, \`sync+restart\`) for deterministic local dev.`,
+  },
+  {
+    slug: 'kubernetes-skill',
+    name: 'KubeShark Kubernetes Skill',
+    description:
+      'Failure-mode-first Kubernetes engineering skill that prevents LLM-hallucinated manifests, insecure defaults, probe cascades, and resource starvation.',
+    publisherEmail: 'lukas@kubeshark.co',
+    sourceUrl: 'https://github.com/LukasNiessen/kubernetes-skill/blob/main/SKILL.md',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 96,
+    readmeContent: `---
+name: kubernetes-skill
+description: Failure-mode-first Kubernetes manifest design, PSS security, and probe hygiene.
+---
+
+# KubeShark Kubernetes Skill
+
+## Guardrails
+- Diagnose insecure defaults, resource starvation, network exposure, privilege sprawl, and API drift before generating YAML.
+- Never bind liveness probes to external dependencies (prevents cascading restart loops).
+- Always set CPU/memory \`requests\` and \`limits\`, \`PodDisruptionBudget\`, and \`NetworkPolicy\`, and forbid \`:latest\` tags.
+- Enforce Pod Security Standards (PSS), least-privilege RBAC, and non-root \`securityContext\`.`,
+  },
+  {
+    slug: 'terraform-review',
+    name: 'Terraform Infrastructure Reviewer',
+    description:
+      'Read-only senior DevOps review skill for auditing Terraform/OpenTofu code, remote state backends, and blast radius without mutating infrastructure.',
+    publisherEmail: 'harshhaa@devops-skills.dev',
+    sourceUrl: 'https://github.com/NotHarshhaa/devops-skills',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 95,
+    readmeContent: `---
+name: terraform-review
+description: Read-only Terraform/OpenTofu infrastructure audit with evidence-backed findings.
+---
+
+# Terraform Infrastructure Reviewer
+
+## Protocol
+- Stay strictly read-only (\`terraform plan -lock=false -detailed-exitcode\`); never run apply or destroy.
+- Run an environment preflight first to confirm active cloud account, workspace, and git commit SHA.
+- Ground every finding in exact file:line evidence with explicit confidence (\`HIGH\`, \`MED\`, \`LOW\`).
+- Never echo secrets in review output; flag credential locations for rotation.`,
+  },
+  {
+    slug: 'superpowers-test-driven-development',
+    name: 'Superpowers Test-Driven Development',
+    description:
+      'Strict Red-Green-Refactor TDD enforcement skill that forbids writing production code before observing a failing automated test.',
+    publisherEmail: 'jesse@fsck.com',
+    sourceUrl: 'https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 98,
+    readmeContent: `---
+name: superpowers-test-driven-development
+description: Strict Red-Green-Refactor TDD workflow requiring observed test failure before implementation.
+---
+
+# Superpowers Test-Driven Development
+
+## Iron Law
+1. Never write production code before a failing test exists.
+2. **Verify Red:** Run the test and observe it fail for the expected reason.
+3. **Verify Green:** Write minimal code to pass, then observe the suite pass.
+4. Refactor in small increments while keeping all tests green.`,
+  },
+  {
+    slug: 'playwright-cli',
+    name: 'Playwright CLI Browser Automation',
+    description:
+      'Official Microsoft Playwright CLI skill enabling token-efficient E2E testing and browser debugging via persistent daemons, YAML snapshots, and traces.',
+    publisherEmail: 'playwright@microsoft.com',
+    sourceUrl: 'https://github.com/microsoft/playwright-cli/blob/main/SKILL.md',
+    version: '1.0.0',
+    license: 'Apache-2.0',
+    qualityScore: 97,
+    readmeContent: `---
+name: playwright-cli
+description: Token-efficient browser automation via persistent daemon, YAML snapshots, and traces.
+---
+
+# Playwright CLI Browser Automation
+
+## Workflow
+- Drive a persistent browser daemon via \`playwright-cli open <url>\` and atomic subcommands.
+- Read lightweight YAML accessibility snapshots and interact using ref IDs (\`click e5\`, \`fill e3 "..."\`).
+- Re-read snapshots after DOM mutations rather than reusing stale ref IDs.
+- Capture failures with \`tracing-start\` / \`tracing-stop\` and \`npx playwright show-trace\`.`,
+  },
+  {
+    slug: 'owasp-security',
+    name: 'OWASP ASVS 5.0 Security Review',
+    description:
+      'Application security skill grounded in OWASP ASVS 5.0, OWASP Top 10 (2025), and taint-tracing workflows for auditing backend and AI-enabled services.',
+    publisherEmail: 'agamm@owasp-skills.dev',
+    sourceUrl: 'https://github.com/agamm/claude-code-owasp',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 98,
+    readmeContent: `---
+name: owasp-security
+description: OWASP ASVS 5.0 and taint-tracing security audit workflow for backend and AI services.
+---
+
+# OWASP ASVS 5.0 Security Review
+
+## Checklist
+- Trace attacker-controlled entry points (params, headers, cookies, webhooks) to sinks before flagging.
+- Map controls accurately to OWASP ASVS 5.0 Level 1–3 chapters.
+- Require breach-list password checks (ASVS 6.2.12), MFA controls (6.3.3), and no forced periodic rotation (6.2.10).
+- Enforce Level 2+ security event logging (V16) and Level 3 authorization decision logging (16.3.2).`,
+  },
+  // --- Frontend, Full-Stack, Testing & Design Systems (12) ---
+  {
+    slug: 'currents-playwright-best-practices',
+    name: 'Playwright Best Practices',
+    description:
+      'Activity-based Playwright testing skill for writing, debugging, and maintaining resilient TypeScript E2E, component, API, and visual tests.',
+    publisherEmail: 'oss@currents.dev',
+    sourceUrl: 'https://github.com/currents-dev/playwright-best-practices-skill',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 96,
+    readmeContent: `---
+name: currents-playwright-best-practices
+description: Resilient Playwright E2E, component, API, and visual testing without flaky selectors.
+---
+
+# Playwright Best Practices
+
+## Rules
+- Prioritize user-facing locators: \`getByRole()\` -> \`getByLabel()\` / \`getByPlaceholder()\` -> \`getByText()\` -> \`getByTestId()\` last.
+- Avoid deep CSS path selectors and raw XPath expressions.
+- Narrow targets via \`.filter({ hasText })\` and scoped locators.
+- Rely on web-first assertions (\`expect(locator).toBeVisible()\`), never hardcoded \`waitForTimeout\`.`,
+  },
+  {
+    slug: 'antfu-vitest',
+    name: 'Vitest Testing Best Practices',
+    description:
+      'Anthony Fu’s documentation-derived Vitest skill for fast unit, component, and type-level testing in TypeScript/Vite projects.',
+    publisherEmail: 'antfu@nuxt.com',
+    sourceUrl: 'https://github.com/antfu/skills/tree/main/skills/vitest',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 97,
+    readmeContent: `---
+name: antfu-vitest
+description: Fast unit, component, and type-level testing in TypeScript/Vite with Vitest.
+---
+
+# Vitest Best Practices
+
+## Guidelines
+- Align Vitest with \`vite.config.ts\` via \`defineConfig\` so aliases and plugins match dev/build.
+- Use \`vi.mock()\`, \`vi.spyOn()\`, and \`vi.useFakeTimers()\` with hoisting awareness.
+- Build reusable test fixtures with \`test.extend\` instead of bloated \`beforeEach\` blocks.
+- Use \`expectTypeOf\` and \`assertType\` for compile-time type-level assertions.`,
+  },
+  {
+    slug: 'mattpocock-tdd',
+    name: 'Matt Pocock — Public-Seam TDD',
+    description:
+      'Disciplined Red-Green-Refactor workflow skill for TypeScript engineering enforcing vertical slicing, public-seam testing, and domain alignment.',
+    publisherEmail: 'matt@totaltypescript.com',
+    sourceUrl: 'https://github.com/mattpocock/skills/tree/main/tdd',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 97,
+    readmeContent: `---
+name: mattpocock-tdd
+description: Vertical-slice TDD through public seams for resilient TypeScript tests.
+---
+
+# Public-Seam TDD
+
+## Workflow
+- Propose public interfaces (seams) to test at—and what each catches/misses—before writing test code.
+- Drive implementation via vertical slicing: one failing behavior test -> minimal pass -> refactor.
+- Assert strictly through public boundaries so tests survive internal refactors without mock drift.`,
+  },
+  {
+    slug: 'addyosmani-accessibility-engineering',
+    name: 'Addy Osmani — Accessibility Engineering',
+    description:
+      'Structured WCAG 2.2 AA auditing and remediation skill combining pinned automated CLI checks with manual keyboard and screen-reader verification.',
+    publisherEmail: 'addy@addyosmani.com',
+    sourceUrl: 'https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 98,
+    readmeContent: `---
+name: addyosmani-accessibility-engineering
+description: WCAG 2.2 AA auditing and remediation with axe-core, pa11y, and keyboard/ARIA checks.
+---
+
+# Accessibility Engineering
+
+## Audit Loop
+- Run pinned \`@axe-core/cli\` and \`pa11y\` versions for reproducible baseline JSON reports.
+- Manually verify tab order, visible focus rings, focus traps, landmarks, ARIA semantics, and WCAG 2.2 AA contrast.
+- Fix critical/serious violations in markup and styles, then re-run audits before shipping.`,
+  },
+  {
+    slug: 'ibelick-ui-skills',
+    name: 'UI Skills — Baseline UI & Motion',
+    description:
+      'Opinionated design-engineering constraints for Tailwind CSS and React interfaces enforcing headless primitives, compositor-only motion, and typography polish.',
+    publisherEmail: 'julien@ibelick.com',
+    sourceUrl: 'https://github.com/ibelick/ui-skills',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 96,
+    readmeContent: `---
+name: ibelick-ui-skills
+description: Tailwind & React UI constraints for accessible primitives, motion budgets, and typography.
+---
+
+# UI Skills
+
+## Constraints
+- Cap interaction animations at 200ms, animate only \`transform\` and \`opacity\`, and respect \`prefers-reduced-motion\`.
+- Use accessible headless primitives (Base UI, React Aria, or Radix) without mixing systems in one surface.
+- Enforce \`text-balance\` on headings, \`tabular-nums\` on numbers, and \`aria-label\` on icon buttons.`,
+  },
+  {
+    slug: 'anthropic-frontend-design',
+    name: 'Anthropic Frontend Design',
+    description:
+      'Official Anthropic design-lead skill that prevents generic AI-slop interfaces by forcing an intentional token, typography, and wireframe plan before coding.',
+    publisherEmail: 'skills@anthropic.com',
+    sourceUrl: 'https://github.com/anthropics/skills/tree/main/skills/frontend-design',
+    version: '1.0.0',
+    license: 'Apache-2.0',
+    qualityScore: 97,
+    readmeContent: `---
+name: anthropic-frontend-design
+description: Intentional frontend design planning to avoid generic AI-slop templates.
+---
+
+# Anthropic Frontend Design
+
+## Process
+- Clarify the concrete subject, target audience, and primary page purpose first.
+- Author a Pass-One design plan (4–6 named hex colors, typeface roles, ASCII wireframes) before coding.
+- Avoid clichéd AI defaults and inspect rendered output to catch spacing or fallback regressions.`,
+  },
+  {
+    slug: 'wshobson-tailwind-design-system',
+    name: 'Tailwind v4 Design System',
+    description:
+      'Production design-system skill for Tailwind CSS v4 CSS-first architecture covering @theme tokens, OKLCH color scales, and layered variants.',
+    publisherEmail: 'seth@wshobson.dev',
+    sourceUrl: 'https://github.com/wshobson/agents/tree/main/plugins/frontend-mobile-development/skills/tailwind-design-system',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 95,
+    readmeContent: `---
+name: wshobson-tailwind-design-system
+description: Tailwind CSS v4 @theme tokens, OKLCH scales, and layered component variants.
+---
+
+# Tailwind Design System
+
+## Architecture
+- Use Tailwind v4 CSS-first \`@import "tailwindcss";\` and \`@theme\` directives.
+- Structure a 3-tier token hierarchy (brand -> semantic -> component) using OKLCH colors.
+- Layer component styles cleanly: base -> variants -> sizes -> states -> overrides.`,
+  },
+  {
+    slug: 'vuejs-ai-vue-best-practices',
+    name: 'Vue 3 Best Practices',
+    description:
+      'Official Vue ecosystem AI skill enforcing Vue 3 Composition API, <script setup lang="ts">, and predictable Props-down / Events-up data flow.',
+    publisherEmail: 'oss@vuejs.org',
+    sourceUrl: 'https://github.com/vuejs-ai/skills/tree/main/skills/vue-best-practices',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 96,
+    readmeContent: `---
+name: vuejs-ai-vue-best-practices
+description: Modern Vue 3 Composition API, <script setup lang="ts">, and clean state boundaries.
+---
+
+# Vue 3 Best Practices
+
+## Rules
+- Default to Vue 3 Composition API with \`<script setup lang="ts">\` and TypeScript.
+- Keep a single source of truth for state and derive values with \`computed\`.
+- Enforce explicit Props-down, Events-up data flow and small single-responsibility SFCs.`,
+  },
+  {
+    slug: 'sveltejs-code-writer',
+    name: 'Svelte 5 Code Writer',
+    description:
+      'Official Svelte team skill enforcing Svelte 5 Runes ($state, $derived, $props, snippets) and validation via @sveltejs/mcp svelte-autofixer.',
+    publisherEmail: 'oss@svelte.dev',
+    sourceUrl: 'https://github.com/sveltejs/ai-tools/tree/main/tools/skills/svelte-code-writer',
+    version: '1.0.0',
+    license: 'MIT',
+    qualityScore: 97,
+    readmeContent: `---
+name: sveltejs-code-writer
+description: Svelte 5 Runes ($state, $derived, $props) and @sveltejs/mcp autofixer validation.
+---
+
+# Svelte 5 Code Writer
+
+## Rules
+- Use Svelte 5 Runes exclusively: \`$state()\`, \`$derived()\`, \`$effect()\`, \`$props()\`, and \`$bindable()\`.
+- Replace deprecated \`slot\` / \`let:\` directives with typed \`{#snippet}\` blocks.
+- Validate output with \`npx @sveltejs/mcp svelte-autofixer\`.`,
+  },
+  {
+    slug: 'nuxt-ui',
+    name: 'Nuxt UI v4 Skill',
+    description:
+      'Official Nuxt UI v4 skill for building accessible, theme-aware apps on Reka UI and Tailwind Variants using semantic tokens and <UApp>.',
+    publisherEmail: 'oss@nuxt.com',
+    sourceUrl: 'https://github.com/nuxt/ui/tree/v4/skills/nuxt-ui',
+    version: '4.0.0',
+    license: 'MIT',
+    qualityScore: 96,
+    readmeContent: `---
+name: nuxt-ui
+description: Nuxt UI v4 semantic tokens, <UApp> root wrapping, and Reka UI composition.
+---
+
+# Nuxt UI v4
+
+## Rules
+- Always wrap the root app in \`<UApp>\` for overlays, toasts, tooltips, and i18n context.
+- Use semantic tokens (\`text-default\`, \`bg-elevated\`, \`border-muted\`), never raw palette classes.
+- Follow customization precedence: local \`ui\`/\`class\` -> \`app.config.ts\` -> theme defaults.`,
+  },
+  {
+    slug: 'trpc-agent-skills',
+    name: 'tRPC First-Party Agent Skills',
+    description:
+      'First-party tRPC skills for end-to-end type-safe routers, Zod input validation, context middlewares, link ordering, and TanStack Query integration.',
+    publisherEmail: 'oss@trpc.io',
+    sourceUrl: 'https://github.com/trpc/trpc',
+    version: '11.0.0',
+    license: 'MIT',
+    qualityScore: 97,
+    readmeContent: `---
+name: trpc-agent-skills
+description: End-to-end type-safe tRPC routers, Zod validation, middlewares, and client links.
+---
+
+# tRPC Agent Skills
+
+## Rules
+- Initialize routers with \`initTRPC\`, separate \`.query()\` and \`.mutation()\`, and validate inputs with Zod.
+- Use request-scoped \`ctx\` and \`.use()\` middlewares for auth, throwing typed \`TRPCError\`s.
+- Import only \`import type { AppRouter }\` on the client and configure \`httpBatchLink\` / \`splitLink\` cleanly.`,
+  },
+  {
+    slug: 'apollo-client',
+    name: 'Apollo Client 4 (GraphQL)',
+    description:
+      'Official Apollo GraphQL skill for Apollo Client 4.x and React hooks enforcing normalized cache hygiene and named GraphQL operations.',
+    publisherEmail: 'oss@apollographql.com',
+    sourceUrl: 'https://github.com/apollographql/skills',
+    version: '4.0.0',
+    license: 'MIT',
+    qualityScore: 95,
+    readmeContent: `---
+name: apollo-client
+description: Apollo Client 4.x React hooks, normalized cache hygiene, and named operations.
+---
+
+# Apollo Client (GraphQL)
+
+## Rules
+- Use modern React hooks (\`useQuery\`, \`useMutation\`, \`useSuspenseQuery\`).
+- Always select \`id\` on cacheable types so Apollo Client normalizes cache entities reliably.
+- Write named GraphQL operations with explicit \`$variables\` for predictable cache reuse.`,
+  },
 ];
 
 async function main() {
   console.log('🌱 Ingesting trending & creator agent skills...');
 
+  const allPublishers = [...PUBLISHERS, ...EXTRA_PUBLISHERS];
+  const allSkills = [...TRENDING_SKILLS, ...EXTRA_SKILLS];
+
   const publisherMap = new Map<string, string>();
-  for (const pub of PUBLISHERS) {
+  for (const pub of allPublishers) {
     const user = await prisma.user.upsert({
       where: { email: pub.email },
       update: { displayName: pub.displayName, role: pub.role },
@@ -526,7 +1093,7 @@ async function main() {
     publisherMap.set(pub.email, user.id);
   }
 
-  for (const item of TRENDING_SKILLS) {
+  for (const item of allSkills) {
     const publisherId = publisherMap.get(item.publisherEmail)!;
     const skill = await prisma.skill.upsert({
       where: { slug: item.slug },

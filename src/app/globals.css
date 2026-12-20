@@ -3,26 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --background: #121316;
-  --foreground: #f4f4f5;
+  --background: #fafafa;
+  --foreground: #111216;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
+  font-size: 16px;
+  line-height: 1.6;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle hero entrance animation */
+/* Subtle GPU-composited entrance & panel swap animations */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panelSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -30,27 +43,38 @@ body {
   animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Custom developer-grade scrollbar */
+.animate-panel {
+  animation: panelSwap 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-panel {
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #121316;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2e3039;
+  background: #d4d4d8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f424e;
+  background: #a1a1aa;
 }
 
-/* Teal Selection highlight */
+/* Copper Selection highlight */
 ::selection {
-  background-color: rgba(20, 184, 166, 0.35);
-  color: #ffffff;
+  background-color: rgba(217, 102, 31, 0.2);
+  color: #111216;
 }

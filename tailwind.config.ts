@@ -10,22 +10,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#121316', // Sleek Charcoal
+        background: '#0f1013', // Deep Obsidian
         surface: {
-          DEFAULT: '#18191e',
-          subtle: '#1f2127',
-          card: '#262830',
-          border: '#2e3039',
+          DEFAULT: '#16171c', // Graphite
+          subtle: '#1c1e24',
+          card: '#1f2128',
+          recessed: '#0b0c0f',
+          border: '#24262e',
         },
         brand: {
-          50: '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf', // Luminous Teal
-          500: '#14b8a6', // Primary Teal
-          600: '#0d9488', // Deep Teal
-          700: '#0f766e',
+          50: '#fffbeb',
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fcd34d',
+          400: '#f59e0b', // Warm Amber
+          500: '#e07a2b', // Primary Copper
+          600: '#c2611a', // Deep Copper
+          700: '#9a4a12',
         },
       },
       fontFamily: {
