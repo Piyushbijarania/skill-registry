@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { skillsApi, communityApi } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
+import { getPlainSafetySummary } from '@/lib/safetyLabel';
 import {
   ShieldCheck,
   AlertTriangle,
@@ -585,6 +586,18 @@ export default function SkillDetailPage() {
             </div>
 
             <div className="space-y-2 pt-1">
+              <p
+                className={`text-xs px-3 py-2 rounded-xl border ${
+                  secStatus === 'CLEAN'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : secStatus === 'FINDINGS_DETECTED'
+                    ? 'bg-rose-50 border-rose-200 text-rose-800'
+                    : 'bg-[#f2efe8] border-[#dedad0] text-zinc-700'
+                }`}
+              >
+                {getPlainSafetySummary(secStatus, secScore).detail}
+              </p>
+
               <button
                 type="button"
                 onClick={copyPrompt}
@@ -602,6 +615,35 @@ export default function SkillDetailPage() {
                   </>
                 )}
               </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={`https://chatgpt.com/?q=${encodeURIComponent(
+                    `Use the "${skill.name}" skill (${origin}/skills/${slug}):\n\n${(
+                      selectedVersion?.readmeContent || skill.description || ''
+                    ).slice(0, 1400)}`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#f2efe8] hover:bg-[#e8e4da] border border-[#dedad0] text-[#111216] text-xs font-medium transition-colors"
+                >
+                  <span>Open in ChatGPT</span>
+                  <ExternalLink className="w-3 h-3 opacity-60" />
+                </a>
+                <a
+                  href={`https://claude.ai/new?q=${encodeURIComponent(
+                    `Use the "${skill.name}" skill (${origin}/skills/${slug}):\n\n${(
+                      selectedVersion?.readmeContent || skill.description || ''
+                    ).slice(0, 1400)}`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#f2efe8] hover:bg-[#e8e4da] border border-[#dedad0] text-[#111216] text-xs font-medium transition-colors"
+                >
+                  <span>Open in Claude</span>
+                  <ExternalLink className="w-3 h-3 opacity-60" />
+                </a>
+              </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <a

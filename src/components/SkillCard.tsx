@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ShieldCheck, AlertTriangle, Check, Copy } from 'lucide-react';
+import { getPlainSafetySummary } from '@/lib/safetyLabel';
 
 export interface SkillItem {
   id: string;
@@ -38,6 +39,7 @@ export function SkillCard({ skill }: { skill: SkillItem }) {
   const versionStr = latestVersion?.version || '1.0.0';
   const secStatus = latestVersion?.securityAssessment?.status || 'NOT_SCANNED';
   const secScore = latestVersion?.securityAssessment?.score;
+  const safety = getPlainSafetySummary(secStatus, secScore);
   const installCmd = `agy skill add ${skill.slug}@${versionStr}`;
 
   const handleCopyInstall = (e: React.MouseEvent) => {
@@ -60,17 +62,25 @@ export function SkillCard({ skill }: { skill: SkillItem }) {
           </h3>
 
           {secStatus === 'CLEAN' ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono tabular-nums shrink-0">
+            <span
+              title={safety.detail}
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono tabular-nums shrink-0"
+            >
               <ShieldCheck className="w-3.5 h-3.5" />
-              {secScore !== null && secScore !== undefined ? secScore : 'CLEAN'}
+              {safety.label} · {secScore ?? 100}
             </span>
           ) : secStatus === 'FINDINGS_DETECTED' ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-mono tabular-nums shrink-0">
+            <span
+              title={safety.detail}
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-mono tabular-nums shrink-0"
+            >
               <AlertTriangle className="w-3.5 h-3.5" />
-              {secScore !== null && secScore !== undefined ? secScore : 'RISK'}
+              {safety.label} · {secScore ?? 0}
             </span>
           ) : (
-            <span className="text-zinc-400 text-xs font-mono shrink-0">—</span>
+            <span title={safety.detail} className="text-zinc-400 text-xs font-mono shrink-0">
+              {safety.label}
+            </span>
           )}
         </div>
 

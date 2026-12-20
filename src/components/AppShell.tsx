@@ -17,6 +17,7 @@ import {
   X,
   Package,
   UploadCloud,
+  Boxes,
 } from 'lucide-react';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -63,6 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { href: '/', label: 'Home', icon: Package },
+    { href: '/packs', label: 'Starter Packs', icon: Boxes },
     { href: '/catalog', label: 'Catalog', icon: Compass },
     { href: '/discover', label: 'AI Discovery', icon: Sparkles },
     { href: '/compose', label: 'Composer', icon: Layers },
@@ -191,6 +193,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="font-serif font-semibold text-base text-[#111216]">skill-registry</span>
             </Link>
             <div className="flex items-center gap-1 text-sm text-zinc-600">
+              <Link href="/packs" className="px-2 py-1 hover:text-[#111216]">Packs</Link>
               <Link href="/catalog" className="px-2 py-1 hover:text-[#111216]">Catalog</Link>
               <Link href="/discover" className="px-2 py-1 hover:text-[#111216]">Discover</Link>
               <Link href="/compose" className="px-2 py-1 hover:text-[#111216]">Compose</Link>

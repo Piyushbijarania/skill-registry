@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { skillsApi, compositionApi } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
+import { STARTER_PACKS } from '@/lib/starterPacks';
 import {
   Layers,
   Sparkles,
@@ -46,8 +47,25 @@ export default function ComposePage() {
   useEffect(() => {
     const loadSkills = async () => {
       try {
-        const res = await skillsApi.list({ limit: 50 });
+        const res = await skillsApi.list({ limit: 120 });
         setAvailableSkills(res.data);
+
+        // Pre-fill from ?pack=<id> when coming from Starter Packs
+        if (typeof window !== 'undefined') {
+          const packId = new URLSearchParams(window.location.search).get('pack');
+          const pack = STARTER_PACKS.find((p) => p.id === packId);
+          if (pack) {
+            setName(pack.title);
+            setDescription(pack.tagline);
+            const matchedVersionIds = res.data
+              .filter((s: any) => pack.skillSlugs.includes(s.slug))
+              .map((s: any) => s.versions?.[0]?.id)
+              .filter(Boolean);
+            if (matchedVersionIds.length > 0) {
+              setSelectedVersionIds(matchedVersionIds);
+            }
+          }
+        }
       } catch (err: any) {
         console.error('Failed to fetch candidate skills:', err);
       } finally {

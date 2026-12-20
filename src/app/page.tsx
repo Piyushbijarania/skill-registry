@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { PixelDitherBand } from '@/components/PixelDitherBand';
 import { Reveal } from '@/components/Reveal';
+import { STARTER_PACKS, buildPackAiPrompt } from '@/lib/starterPacks';
 
 const CREATOR_STRIP = [
   'ThePrimeagen',
@@ -119,6 +120,7 @@ export default function LandingPage() {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [activeStep, setActiveStep] = useState(0);
+  const [activePackIdx, setActivePackIdx] = useState(0);
   const [deckVisible, setDeckVisible] = useState(false);
 
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -181,13 +183,16 @@ export default function LandingPage() {
           </Link>
 
           <nav className="flex items-center gap-6 text-sm font-medium text-zinc-600">
+            <Link href="/packs" className="hover:text-[#111216] transition-colors">
+              Starter Packs
+            </Link>
             <Link href="/catalog" className="hover:text-[#111216] transition-colors">
               Catalog
             </Link>
-            <Link href="/discover" className="hover:text-[#111216] transition-colors">
+            <Link href="/discover" className="hover:text-[#111216] transition-colors hidden sm:inline">
               AI Discovery
             </Link>
-            <Link href="/compose" className="hover:text-[#111216] transition-colors hidden sm:inline">
+            <Link href="/compose" className="hover:text-[#111216] transition-colors hidden md:inline">
               Composer
             </Link>
             <Link
@@ -611,6 +616,137 @@ export default function LandingPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4b. Calm Interactive Starter Pack Selector (Zero Card-Grid Clutter) */}
+      <section className="bg-[#fafafa] text-[#111216] pb-24 sm:pb-32 px-5 border-t border-zinc-200/80 pt-20">
+        <div className="max-w-5xl mx-auto space-y-12">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2 max-w-xl">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#d9661f] block">
+                  Zero Terminal · Starter Packs
+                </span>
+                <h2 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight leading-[1.06]">
+                  Pick a goal. Launch in one click.
+                </h2>
+              </div>
+              <Link
+                href="/packs"
+                className="text-sm font-mono font-semibold text-[#d9661f] hover:underline inline-flex items-center gap-1.5 shrink-0"
+              >
+                <span>All {STARTER_PACKS.length} packs</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left: Quiet Editorial List */}
+            <div className="lg:col-span-5 flex flex-col justify-between divide-y divide-zinc-200/80 border-y border-zinc-200/80">
+              {STARTER_PACKS.map((pack, idx) => {
+                const selected = idx === activePackIdx;
+                return (
+                  <button
+                    key={pack.id}
+                    type="button"
+                    onClick={() => setActivePackIdx(idx)}
+                    onMouseEnter={() => setActivePackIdx(idx)}
+                    className={`w-full text-left py-4 px-3 flex items-center justify-between gap-4 transition-colors ${
+                      selected ? 'bg-zinc-100/80' : 'hover:bg-zinc-100/40'
+                    }`}
+                  >
+                    <div className="flex items-baseline gap-3 min-w-0">
+                      <span
+                        className={`font-mono text-xs tabular-nums ${
+                          selected ? 'text-[#d9661f] font-semibold' : 'text-zinc-400'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span
+                        className={`text-base truncate ${
+                          selected ? 'font-semibold text-[#111216]' : 'text-zinc-600'
+                        }`}
+                      >
+                        {pack.title}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        selected ? 'text-[#d9661f] translate-x-0.5' : 'text-zinc-300'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: Single Calm Focused Preview */}
+            {(() => {
+              const pack = STARTER_PACKS[activePackIdx] || STARTER_PACKS[0];
+              const encoded = encodeURIComponent(buildPackAiPrompt(pack));
+              return (
+                <div
+                  key={pack.id}
+                  className="lg:col-span-7 animate-panel rounded-2xl bg-[#111216] text-[#f4f4f5] p-7 sm:p-9 flex flex-col justify-between gap-8"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="text-amber-400 uppercase tracking-wider">{pack.badge}</span>
+                      <span className="text-emerald-400">{pack.skillSlugs.length} verified skills</span>
+                    </div>
+
+                    <h3 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">
+                      {pack.title}
+                    </h3>
+
+                    <p className="text-base text-zinc-400 leading-relaxed">
+                      {pack.tagline}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {pack.skillSlugs.map((slug) => (
+                        <Link
+                          key={slug}
+                          href={`/skills/${slug}`}
+                          className="text-xs font-mono px-2.5 py-1 rounded-lg bg-[#1b1d24] border border-[#2a2c36] text-zinc-300 hover:border-amber-400/60 hover:text-amber-300 transition-colors"
+                        >
+                          {slug}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-800">
+                    <a
+                      href={`https://chatgpt.com/?q=${encoded}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-[#d9661f] hover:bg-[#c25615] text-white text-sm font-semibold transition-colors"
+                    >
+                      Open in ChatGPT
+                    </a>
+                    <a
+                      href={`https://claude.ai/new?q=${encoded}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-[#1b1d24] hover:bg-[#242731] border border-[#2f323d] text-zinc-100 text-sm font-medium transition-colors"
+                    >
+                      Open in Claude
+                    </a>
+                    <Link
+                      href={`/compose?pack=${pack.id}`}
+                      className="ml-auto text-xs font-mono text-zinc-400 hover:text-amber-400 transition-colors"
+                    >
+                      Customize →
+                    </Link>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </div>
       </section>
