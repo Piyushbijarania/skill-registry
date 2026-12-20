@@ -60,7 +60,7 @@ export function SkillCard({ skill }: { skill: SkillItem }) {
   };
 
   return (
-    <div className="group flex flex-col justify-between p-5 rounded-xl bg-[#18191e] border border-[#2e3039] hover:border-teal-500/40 hover:bg-[#1a1c22] transition-all duration-200">
+    <div className="group flex flex-col justify-between p-5 rounded-xl bg-[#18191e] border border-[#2a2c35] hover:border-teal-500/40 hover:bg-[#1a1c22] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30 transition-all duration-200">
       <div className="space-y-3">
         {/* Top Meta Line: Package Name & Version Badge */}
         <div className="flex items-start justify-between gap-3">
@@ -135,9 +135,9 @@ export function SkillCard({ skill }: { skill: SkillItem }) {
             {skill.publisher?.displayName || 'Unknown Author'}
           </span>
           <span className="text-zinc-600">•</span>
-          <span className="flex items-center gap-1 text-zinc-400">
+          <span className="flex items-center gap-1 text-zinc-400" title="Reviews & Votes">
             <Star className="w-3 h-3 text-amber-400/80 fill-amber-400/20" />
-            {reviewsCount}
+            {reviewsCount + votesCount}
           </span>
         </div>
 

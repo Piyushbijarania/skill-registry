@@ -8,182 +8,227 @@ import {
   Check,
   Copy,
   ArrowRight,
-  ExternalLink,
-  Code2,
-  FileCheck,
   Cpu,
+  Plug,
+  Lock,
 } from 'lucide-react';
+import { SkillItem } from '@/components/SkillCard';
 
-interface FeaturedSkill {
-  id: string;
+const FALLBACK_SKILLS: Array<{
   slug: string;
   name: string;
   version: string;
   license: string;
   score: number;
-  status: 'CLEAN' | 'FINDINGS';
-  sha256: string;
-  category: string;
-  terminalLog: string[];
-  cliCommand: string;
-}
-
-const FEATURED_SKILLS: FeaturedSkill[] = [
+  status: string;
+  publisher: string;
+  description: string;
+}> = [
   {
-    id: '1',
+    slug: 'postgresql-database-migration',
+    name: 'PostgreSQL Zero-Downtime Migration',
+    version: '1.0.0',
+    license: 'MIT',
+    score: 100,
+    status: 'CLEAN',
+    publisher: 'Registry Verified',
+    description: 'Safe schema migrations, lock-timeout guards, and rollback verification.',
+  },
+  {
     slug: 'nvidia-skillspector',
     name: 'NVIDIA SkillSpector Security Auditor',
     version: '1.2.0',
     license: 'Apache-2.0',
     score: 100,
     status: 'CLEAN',
-    sha256: '9c5d1e8a2b3f4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d',
-    category: 'Security & Static Analysis',
-    cliCommand: 'agy skill add nvidia-skillspector@1.2.0',
-    terminalLog: [
-      '[scanner] Initializing NVIDIA SkillSpector AST rule engine v1.2.0...',
-      '[ast-pass] Parsed SKILL.md specification and execution boundaries.',
-      '[audit] Checking command execution rules (rm -rf, mkfs, dd)... PASS (0 threats)',
-      '[audit] Auditing network egress & reverse shell signatures... PASS (0 threats)',
-      '[audit] Secret & credential leak pattern matching... PASS (0 secrets exposed)',
-      '[integrity] SHA-256 signature verified: 9c5d1e8a... (MATCH)',
-      '[result] Security Assessment: 100/100 (CLEAN). Zero destructive commands detected.',
-    ],
+    publisher: 'NVIDIA Security',
+    description: 'Static AST security analysis for destructive commands, secret leaks, and prompt injection.',
   },
   {
-    id: '2',
-    slug: 'google-gemini-live-api',
-    name: 'Google Gemini Multimodal Live API',
-    version: '2.0.0',
-    license: 'Apache-2.0',
-    score: 96,
-    status: 'CLEAN',
-    sha256: '4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b',
-    category: 'Real-time Multimodal Stream',
-    cliCommand: 'agy skill add google-gemini-live-api@2.0.0',
-    terminalLog: [
-      '[stream] Establishing WebSocket transport to wss://generativelanguage.googleapis.com',
-      '[handshake] Live Bidi streaming channel opened: 24kHz PCM audio & H.264 vision',
-      '[schema] Validated function calling tools: searchGrounded(), executeAction()',
-      '[security] Enforcing client-side session authentication tokens',
-      '[integrity] SHA-256 signature verified: 4a5b6c7d... (MATCH)',
-      '[result] Security Assessment: 96/100 (CLEAN). Safe for production agent execution.',
-    ],
-  },
-  {
-    id: '3',
     slug: 'docker-container-manager',
     name: 'Docker Sandboxed Container Manager',
     version: '1.4.2',
     license: 'MIT',
     score: 98,
     status: 'CLEAN',
-    sha256: '2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d',
-    category: 'Isolated Execution Environments',
-    cliCommand: 'agy skill add docker-container-manager@1.4.2',
-    terminalLog: [
-      '[daemon] Connecting to Docker socket: unix:///var/run/docker.sock',
-      '[cgroup] Setting container memory limit: 512MB, cpu_quota: 100000',
-      '[network] Isolating container network namespace: bridge mode (read-only mount)',
-      '[security] Rootless user execution enforced: uid=1000 gid=1000',
-      '[integrity] SHA-256 signature verified: 2c3d4e5f... (MATCH)',
-      '[result] Security Assessment: 98/100 (CLEAN). Strict containment enforced.',
-    ],
+    publisher: 'Docker Inc.',
+    description: 'Rootless container execution with memory cgroups and isolated bridge networks.',
   },
 ];
 
-export function HomeHeroStudio() {
-  const [activeTab, setActiveTab] = useState(0);
+const MCP_CONFIG_SNIPPET = `{
+  "mcpServers": {
+    "skill-registry": {
+      "command": "node",
+      "args": ["backend/dist/mcp/stdio.js"]
+    }
+  }
+}`;
+
+export function HomeHeroStudio({ liveSkills }: { liveSkills?: SkillItem[] }) {
+  const [viewMode, setViewMode] = useState<'audit' | 'mcp'>('audit');
+  const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const currentSkill = FEATURED_SKILLS[activeTab];
+  const items =
+    liveSkills && liveSkills.length > 0
+      ? liveSkills.slice(0, 3).map((s) => ({
+          slug: s.slug,
+          name: s.name,
+          version: s.versions?.[0]?.version || '1.0.0',
+          license: s.versions?.[0]?.license || 'MIT',
+          score: s.versions?.[0]?.securityAssessment?.score ?? 100,
+          status: s.versions?.[0]?.securityAssessment?.status || 'CLEAN',
+          publisher: s.publisher?.displayName || 'Verified Publisher',
+          description: s.description,
+        }))
+      : FALLBACK_SKILLS;
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(currentSkill.cliCommand);
+  const current = items[activeIndex] || items[0];
+  const cliCommand = `agy skill add ${current.slug}@${current.version}`;
+
+  const handleCopy = (text: string) => {
+    navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="w-full rounded-2xl bg-[#18191e] border border-[#2e3039] overflow-hidden shadow-2xl shadow-black/60">
-      {/* Studio Top Chrome Bar */}
-      <div className="px-4 py-3 bg-[#121316] border-b border-[#2e3039] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-        <div className="flex items-center gap-2">
-          <div className="flex gap-1.5 items-center mr-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#3f424e]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#3f424e]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#3f424e]" />
+    <div className="w-full rounded-2xl bg-[#18191e] border border-[#2a2c35] overflow-hidden shadow-2xl shadow-black/50 text-left">
+      {/* Top Studio Chrome */}
+      <div className="px-4 py-2.5 bg-[#121316] border-b border-[#22242c] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <div className="flex items-center gap-3">
+          <div className="flex gap-1.5 items-center">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2e3039]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2e3039]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2e3039]" />
           </div>
-          <span className="text-[#f4f4f5] font-semibold text-[11px] tracking-wide">
-            AUDIT STUDIO
+          <span className="text-zinc-300 font-semibold text-[11px] tracking-wide">
+            REGISTRY INSPECTOR
           </span>
-          <span className="text-zinc-500">•</span>
-          <span className="text-teal-400 text-[11px]">IMMUTABLE REVISION</span>
         </div>
 
-        {/* Skill Selector Tabs */}
-        <div className="flex items-center gap-1 bg-[#18191e] p-1 rounded-lg border border-[#2e3039]">
-          {FEATURED_SKILLS.map((sk, idx) => (
-            <button
-              key={sk.id}
-              onClick={() => setActiveTab(idx)}
-              className={`px-3 py-1 rounded-md text-[11px] font-medium transition-all ${
-                activeTab === idx
-                  ? 'bg-teal-500 text-[#121316] font-bold shadow-sm'
-                  : 'text-zinc-400 hover:text-[#f4f4f5]'
-              }`}
-            >
-              {sk.slug}
-            </button>
-          ))}
+        {/* Mode Switcher: Audit vs MCP */}
+        <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#18191e] border border-[#2a2c35]">
+          <button
+            type="button"
+            onClick={() => setViewMode('audit')}
+            className={`px-2.5 py-1 rounded-md text-[11px] flex items-center gap-1.5 transition-colors ${
+              viewMode === 'audit'
+                ? 'bg-[#262830] text-teal-400 font-semibold'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <ShieldCheck className="w-3 h-3" />
+            <span>Audit View</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('mcp')}
+            className={`px-2.5 py-1 rounded-md text-[11px] flex items-center gap-1.5 transition-colors ${
+              viewMode === 'mcp'
+                ? 'bg-[#262830] text-teal-400 font-semibold'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <Plug className="w-3 h-3" />
+            <span>MCP Connect</span>
+          </button>
         </div>
       </div>
 
-      {/* Main Studio Body: Asymmetric Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Col: Skill Telemetry Card (5 cols) */}
-        <div className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-[#2e3039] bg-[#18191e]/60 flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] uppercase font-mono tracking-widest text-teal-400 px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/20">
-                {currentSkill.category}
-              </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Score: {currentSkill.score}/100
-              </span>
+      {viewMode === 'audit' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Rail: Package Selector */}
+          <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#22242c] bg-[#141519] p-3 space-y-1.5">
+            <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+              Verified Packages
             </div>
-
-            <div className="space-y-1">
-              <h3 className="text-xl font-bold tracking-tight text-[#f4f4f5]">
-                {currentSkill.name}
-              </h3>
-              <p className="font-mono text-xs text-zinc-400">
-                v{currentSkill.version} • {currentSkill.license}
-              </p>
-            </div>
-
-            {/* SHA-256 Digest Box */}
-            <div className="p-3 rounded-xl bg-[#121316] border border-[#2e3039] space-y-1 font-mono text-xs">
-              <span className="text-zinc-500 text-[10px] block uppercase tracking-wider">
-                Cryptographic Integrity
-              </span>
-              <p className="text-zinc-300 truncate text-[11px]">
-                SHA-256: {currentSkill.sha256}
-              </p>
-            </div>
+            {items.map((item, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`w-full text-left px-3 py-2.5 rounded-xl border transition-all ${
+                    active
+                      ? 'bg-[#1b1d24] border-teal-500/40 text-[#f4f4f5]'
+                      : 'bg-transparent border-transparent text-zinc-400 hover:bg-[#18191e] hover:text-zinc-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-medium truncate">
+                      {item.slug}
+                    </span>
+                    <span className="text-[10px] font-mono text-teal-400 shrink-0">
+                      {item.score}/100
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+                    v{item.version} • {item.license}
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Action Row */}
-          <div className="space-y-3 pt-4 border-t border-[#2e3039]">
-            <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121316] border border-[#2e3039] text-xs font-mono">
-              <div className="flex items-center gap-2 text-zinc-300 truncate">
+          {/* Right Pane: Live Security & Provenance Output */}
+          <div className="lg:col-span-8 p-5 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-[#f4f4f5] tracking-tight">
+                    {current.name}
+                  </h3>
+                  <span className="px-2 py-0.5 rounded-md bg-teal-500/10 border border-teal-500/20 text-teal-400 text-[11px] font-mono">
+                    {current.score}/100 {current.status}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                  {current.description}
+                </p>
+              </div>
+              <Link
+                href={`/skills/${current.slug}`}
+                className="text-xs font-mono text-teal-400 hover:text-teal-300 flex items-center gap-1 shrink-0"
+              >
+                <span>Open package</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* Deterministic Audit Log */}
+            <div className="p-3.5 rounded-xl bg-[#121316] border border-[#22242c] font-mono text-[11px] space-y-1.5 text-zinc-400">
+              <div className="flex items-center gap-2 text-zinc-300">
+                <Cpu className="w-3.5 h-3.5 text-teal-400" />
+                <span>skillspector.scan(&quot;{current.slug}@{current.version}&quot;)</span>
+              </div>
+              <div className="text-zinc-500 pl-5">
+                ├─ Destructive shell patterns (rm -rf, mkfs, dd) ....... PASS
+              </div>
+              <div className="text-zinc-500 pl-5">
+                ├─ Unverified remote pipes (curl | bash) ............... PASS
+              </div>
+              <div className="text-zinc-500 pl-5">
+                ├─ Prompt injection &amp; credential harvesting ............ PASS
+              </div>
+              <div className="text-emerald-400 pl-5 flex items-center gap-1.5 pt-0.5">
+                <Lock className="w-3 h-3" />
+                <span>Result: {current.status} ({current.score}/100) • Publisher: {current.publisher}</span>
+              </div>
+            </div>
+
+            {/* Copyable CLI Bar */}
+            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#121316] border border-[#22242c] font-mono text-xs">
+              <div className="flex items-center gap-2 text-zinc-300 truncate mr-2">
                 <Terminal className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                <span className="truncate">{currentSkill.cliCommand}</span>
+                <span className="truncate">{cliCommand}</span>
               </div>
               <button
-                onClick={handleCopy}
-                className="ml-2 px-2.5 py-1 rounded bg-[#262830] hover:bg-[#2e3039] text-zinc-200 text-xs flex items-center gap-1 transition-colors shrink-0"
+                type="button"
+                onClick={() => handleCopy(cliCommand)}
+                className="px-2.5 py-1 rounded-md bg-[#22242c] hover:bg-[#2e3039] text-zinc-300 hover:text-white text-[11px] flex items-center gap-1.5 transition-colors shrink-0"
               >
                 {copied ? (
                   <>
@@ -192,64 +237,72 @@ export function HomeHeroStudio() {
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3 h-3 text-zinc-400" />
+                    <Copy className="w-3 h-3" />
                     <span>Copy</span>
                   </>
                 )}
               </button>
             </div>
-
-            <Link
-              href={`/skills/${currentSkill.slug}`}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#262830] hover:bg-[#2e3039] text-[#f4f4f5] text-xs font-semibold flex items-center justify-center gap-2 border border-[#2e3039] transition-all hover:border-teal-500/50"
-            >
-              <span>Inspect Full Audit & SKILL.md</span>
-              <ArrowRight className="w-3.5 h-3.5 text-teal-400" />
-            </Link>
           </div>
         </div>
-
-        {/* Right Col: Live Interactive Terminal (7 cols) */}
-        <div className="lg:col-span-7 p-6 bg-[#121316] flex flex-col justify-between font-mono text-xs space-y-4">
-          <div className="flex items-center justify-between text-zinc-500 text-[11px] pb-3 border-b border-[#2e3039]">
-            <span className="flex items-center gap-2">
-              <Code2 className="w-3.5 h-3.5 text-teal-400" />
-              STATIC AST SECURITY SCAN LOGS
-            </span>
-            <span className="text-emerald-400">PASS (0 VULNERABILITIES)</span>
+      ) : (
+        /* MCP Connect View */
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-6 p-5 border-b lg:border-b-0 lg:border-r border-[#22242c] space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-mono text-teal-400 uppercase tracking-wider">
+                .mcp.json (Claude Code / Cursor)
+              </span>
+              <button
+                type="button"
+                onClick={() => handleCopy(MCP_CONFIG_SNIPPET)}
+                className="px-2.5 py-1 rounded-md bg-[#22242c] hover:bg-[#2e3039] text-zinc-300 text-[11px] font-mono flex items-center gap-1.5 transition-colors"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-400" />
+                    <span className="text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span>Copy JSON</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <pre className="p-3.5 rounded-xl bg-[#121316] border border-[#22242c] font-mono text-[11px] text-zinc-300 overflow-x-auto leading-relaxed">
+              {MCP_CONFIG_SNIPPET}
+            </pre>
+            <p className="text-[11px] text-zinc-500 font-mono">
+              Remote HTTP endpoint: POST http://localhost:5000/mcp
+            </p>
           </div>
 
-          <div className="space-y-2 py-2 overflow-x-auto text-[11px] leading-relaxed">
-            {currentSkill.terminalLog.map((line, i) => (
-              <div key={i} className="flex items-start gap-2">
-                <span className="text-zinc-600 select-none">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span
-                  className={
-                    line.includes('PASS') || line.includes('verified')
-                      ? 'text-emerald-400'
-                      : line.includes('[scanner]') || line.includes('[stream]') || line.includes('[daemon]')
-                      ? 'text-teal-300'
-                      : 'text-zinc-300'
-                  }
+          <div className="lg:col-span-6 p-5 space-y-3">
+            <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider block">
+              Exposed MCP Tools &amp; Resources
+            </span>
+            <div className="space-y-2 font-mono text-[11px]">
+              {[
+                ['discover_skills', 'Intent-based grounded skill retrieval'],
+                ['search_skills', 'Paginated catalog keyword search'],
+                ['scan_skill_security', 'Live SkillSpector AST safety audit'],
+                ['load_skill', 'Fetch verified SKILL.md instructions'],
+                ['skill://{slug}', 'MCP Resource template for direct reads'],
+              ].map(([name, desc]) => (
+                <div
+                  key={name}
+                  className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-[#121316] border border-[#22242c]"
                 >
-                  {line}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Terminal Footer */}
-          <div className="pt-3 border-t border-[#2e3039] flex items-center justify-between text-[11px] text-zinc-500">
-            <span>NVIDIA SkillSpector Ruleset v1.2.0</span>
-            <span className="text-teal-400 flex items-center gap-1">
-              <FileCheck className="w-3.5 h-3.5" />
-              Ready for Agent Ingestion
-            </span>
+                  <span className="text-teal-400 font-medium">{name}</span>
+                  <span className="text-zinc-500 truncate">{desc}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

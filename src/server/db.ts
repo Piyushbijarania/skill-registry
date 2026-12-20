@@ -5,13 +5,12 @@ import { env } from './env';
  * Singleton PrismaClient Instance
  * Prevents multiple client connections during hot-reloading in development.
  */
-declare global {
-  // eslint-disable-next-line no-var
-  var prisma: PrismaClient | undefined;
-}
+const globalForPrisma = globalThis as unknown as {
+  nextPrisma?: PrismaClient;
+};
 
 export const prisma =
-  global.prisma ||
+  globalForPrisma.nextPrisma ||
   new PrismaClient({
     log:
       env.NODE_ENV === 'development'
@@ -20,5 +19,5 @@ export const prisma =
   });
 
 if (env.NODE_ENV !== 'production') {
-  global.prisma = prisma;
+  globalForPrisma.nextPrisma = prisma;
 }
